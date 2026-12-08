@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kibin Kim (김기빈) — Global Supply Chain Operations & Enterprise B2B Business Development Specialist." />
+  <title>KIBIN KIM (김기빈) — Global Supply Chain & Enterprise B2B</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', '"Noto Sans KR"', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            cobalt: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              200: '#BFDBFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+              800: '#1E40AF',
+              900: '#1E3A8A',
+            },
+            ink: '#0F172A',
+            warm: {
+              bg: '#FAF7F2',
+              card: '#F3EDE4',
+              border: '#E5DDD0',
+              ink: '#292524',
+              muted: '#57534E',
+              accent: '#C2410C',
+              accentHover: '#9A3412',
+              soft: '#FFEDD5',
+            }
+          },
+          boxShadow: {
+            'hard': '4px 4px 0px 0px #0F172A',
+            'hard-sm': '2px 2px 0px 0px #0F172A',
+            'hard-warm': '4px 4px 0px 0px #292524',
+            'hard-warm-sm': '2px 2px 0px 0px #292524',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .bg-blue-grid {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .bg-warm-dots {
+      background-image: radial-gradient(#D6CCC2 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    /* Multilingual toggle classes */
+    body.lang-en .lang-ko { display: none !important; }
+    body.lang-ko .lang-en { display: none !important; }
+
+    /* Subtle photo hover lift without popups */
+    .photo-card img {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+    .photo-card:hover img {
+      transform: scale(1.035);
+    }
+  </style>
+  <script>
+    // Graceful inline SVG data-URI fallback when local .jpg files are not yet placed in assets/
+    function handleImgFallback(img, label, theme) {
+      img.onerror = null;
+      const isWarm = theme === 'warm';
+      const bg = isWarm ? '%23F3EDE4' : '%230F172A';
+      const border = isWarm ? '%23C2410C' : '%231D4ED8';
+      const fg = isWarm ? '%23292524' : '%23F8FAFC';
+      const sub = isWarm ? '%23C2410C' : '%2393C5FD';
+      const safeLabel = encodeURIComponent(label);
+      const fileHint = encodeURIComponent(img.getAttribute('src') || '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <rect width="800" height="500" fill="${bg}"/>
+        <rect x="24" y="24" width="752" height="452" rx="18" fill="none" stroke="${border}" stroke-width="3" stroke-dasharray="10 8"/>
+        <text x="400" y="232" font-family="sans-serif" font-size="24" font-weight="700" fill="${fg}" text-anchor="middle">${safeLabel}</text>
+        <text x="400" y="272" font-family="monospace" font-size="16" fill="${sub}" text-anchor="middle">${fileHint}</text>
+      </svg>`;
+      img.src = `data:image/svg+xml;charset=UTF-8,${svg}`;
+    }
+  </script>
+</head>
+<body class="lang-en bg-white text-ink font-sans antialiased selection:bg-cobalt-700 selection:text-white overflow-x-hidden">
+  <script>
+    // Sync initial language from ?lang=ko or #ko before first paint
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase();
+      const h = window.location.hash.toLowerCase();
+      if (q === 'ko' || q === 'kr' || h === '#ko' || h === '#kr') {
+        document.body.classList.remove('lang-en');
+        document.body.classList.add('lang-ko');
+        document.documentElement.lang = 'ko';
+      }
+    })();
+  </script>
+
+  <!-- Non-blocking Toast Banner -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-ink text-white border-2 border-ink shadow-hard rounded-xl px-5 py-3.5 flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toast-message" class="text-sm font-semibold tracking-tight">Copied!</span>
+    </div>
+  </div>
+
+  <!-- STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-cobalt-700 border-2 border-ink shadow-hard-sm flex items-center justify-center text-white font-display font-extrabold text-base group-hover:bg-ink transition-colors">
+          KK
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight leading-none text-ink">
+            <span class="lang-en">KIBIN KIM</span>
+            <span class="lang-ko">김기빈 · KIBIN KIM</span>
+          </span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 mt-0.5">
+            <span class="lang-en">Supply Chain & Enterprise B2B</span>
+            <span class="lang-ko">글로벌 SCM & 엔터프라이즈 B2B</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs xl:text-sm font-bold text-slate-700">
+        <a href="#achievements" class="hover:text-cobalt-700 transition-colors">
+          <span class="lang-en">01 Achievements</span><span class="lang-ko">01 핵심성과</span>
+        </a>
+        <a href="#hyesung" class="hover:text-cobalt-700 transition-colors">
+          <span class="lang-en">02 HYESUNG CNC</span><span class="lang-ko">02 혜성씨앤씨</span>
+        </a>
+        <a href="#wata" class="hover:text-cobalt-700 transition-colors">
+          <span class="lang-en">03 WATA AI</span><span class="lang-ko">03 와따에이아이</span>
+        </a>
+        <a href="#interpreting" class="hover:text-cobalt-700 transition-colors">
+          <span class="lang-en">04 B2B Interpreting</span><span class="lang-ko">04 B2B 통번역</span>
+        </a>
+        <a href="#education" class="hover:text-cobalt-700 transition-colors">
+          <span class="lang-en">05 Credentials</span><span class="lang-ko">05 학력·역량</span>
+        </a>
+        <a href="#private-life" class="text-warm-accent hover:text-warm-accentHover transition-colors">
+          <span class="lang-en">06 Private Life</span><span class="lang-ko">06 일상·라이프</span>
+        </a>
+      </nav>
+
+      <!-- Right Language Toggle & Direct Copy Email -->
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex items-center bg-slate-100 border-2 border-ink rounded-full p-0.5" role="group" aria-label="Language toggle">
+          <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wide transition-all bg-ink text-white cursor-pointer">
+            EN
+          </button>
+          <button id="btn-ko" onclick="setLanguage('ko')" class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wide transition-all text-slate-600 hover:text-ink cursor-pointer">
+            KR
+          </button>
+        </div>
+
+        <a href="#contact" class="bg-cobalt-700 hover:bg-cobalt-800 text-white font-display font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-ink shadow-hard-sm transition-all">
+          <span class="lang-en">Contact</span>
+          <span class="lang-ko">연락하기</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Scroll Strip -->
+    <div class="lg:hidden border-t border-slate-200 bg-slate-50 px-3 py-2 flex items-center gap-4 text-xs font-bold text-slate-700 overflow-x-auto">
+      <a href="#achievements" class="whitespace-nowrap hover:text-cobalt-700"><span class="lang-en">01 Achievements</span><span class="lang-ko">01 핵심성과</span></a>
+      <a href="#hyesung" class="whitespace-nowrap hover:text-cobalt-700"><span class="lang-en">02 HYESUNG CNC</span><span class="lang-ko">02 혜성씨앤씨</span></a>
+      <a href="#wata" class="whitespace-nowrap hover:text-cobalt-700"><span class="lang-en">03 WATA AI</span><span class="lang-ko">03 와따에이아이</span></a>
+      <a href="#interpreting" class="whitespace-nowrap hover:text-cobalt-700"><span class="lang-en">04 Interpreting</span><span class="lang-ko">04 통번역</span></a>
+      <a href="#education" class="whitespace-nowrap hover:text-cobalt-700"><span class="lang-en">05 Credentials</span><span class="lang-ko">05 학력·역량</span></a>
+      <a href="#private-life" class="whitespace-nowrap text-warm-accent"><span class="lang-en">06 Private Life</span><span class="lang-ko">06 일상·라이프</span></a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (BOLD CONTEMPORARY SPLIT) -->
+  <section id="top" class="relative overflow-hidden border-b-2 border-ink bg-white">
+    <div class="hidden lg:block absolute inset-y-0 right-0 w-[41%] bg-cobalt-700 bg-blue-grid border-l-2 border-ink pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Column -->
+        <div class="lg:col-span-7 lg:pr-6">
+          <div class="inline-flex items-center gap-2 bg-cobalt-50 border-2 border-ink rounded-full px-3.5 py-1.5 mb-5 shadow-hard-sm">
+            <span class="w-2 h-2 rounded-full bg-cobalt-700"></span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cobalt-800">
+              <span class="lang-en">Bilingual Enterprise B2B & Global SCM Specialist</span>
+              <span class="lang-ko">한·영 Bilingual 글로벌 SCM & 엔터프라이즈 B2B 전문가</span>
+            </span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[62px] tracking-tight leading-[1.05] text-ink uppercase">
+            <span class="lang-en">KIBIN KIM —<br /><span class="text-cobalt-700">GLOBAL SUPPLY CHAIN</span> & ENTERPRISE B2B</span>
+            <span class="lang-ko">김기빈 —<br /><span class="text-cobalt-700">글로벌 공급망(SCM)</span> & 엔터프라이즈 B2B</span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl font-medium">
+            <span class="lang-en">Bilingual (EN/KR) Enterprise Business Development and Global Supply Chain Operations Specialist with native-level English fluency (TOEIC 980, TOEFL iBT 116). Proven track record managing $1.5M+ North American export contracts with 100% on-time delivery and converting 800+ global prospects into Fortune 500 and defense engagements.</span>
+            <span class="lang-ko">원어민 수준의 비즈니스 영어 구사력(중국 국제학교 10년 수학, TOEIC 980, TOEFL iBT 116)과 데이터 분석 역량을 겸비한 글로벌 사업개발·수출 SCM 전문가입니다. 단일 PO $1.5M+ 규모 북미향 수출 물류의 납기 준수율 100% 달성과 800+ 글로벌 리드 발굴 및 엔터프라이즈·VIP 영문 피칭을 이끌었습니다.</span>
+          </p>
+
+          <!-- Key Stat Pills -->
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            <span class="bg-cobalt-700 text-white font-mono font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border-2 border-ink shadow-hard-sm">
+              <span class="lang-en">$1.5M+ Single Export POs</span>
+              <span class="lang-ko">단일 PO $1.5M+ 북미 수출</span>
+            </span>
+            <span class="bg-slate-900 text-white font-mono font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border-2 border-ink shadow-hard-sm">
+              <span class="lang-en">800+ Outbound Leads</span>
+              <span class="lang-ko">800+ 글로벌 리드 발굴</span>
+            </span>
+            <span class="bg-white text-ink font-mono font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border-2 border-ink shadow-hard-sm">
+              <span class="lang-en">100% On-Time Delivery</span>
+              <span class="lang-ko">납기 준수율(OTD) 100%</span>
+            </span>
+            <span class="bg-cobalt-50 text-cobalt-800 font-mono font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border-2 border-ink shadow-hard-sm">
+              TOEIC 980 · TOEFL 116
+            </span>
+          </div>
+
+          <!-- Direct Contact Bar -->
+          <div class="mt-7 pt-5 border-t border-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-slate-600">
+            <span>📍 <span class="lang-en">Eunpyeong-gu, Seoul</span><span class="lang-ko">서울시 은평구</span></span>
+            <a href="tel:+821033511995" class="hover:text-cobalt-700 transition-colors">📞 +82 010-3351-1995</a>
+            <button onclick="copyEmail()" class="hover:text-cobalt-700 transition-colors cursor-pointer underline decoration-slate-300 underline-offset-4">✉️ kibz.here@gmail.com</button>
+            <a href="https://kibz95.github.io/profile_26" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt-700 transition-colors">🔗 kibz95.github.io/profile_26</a>
+          </div>
+        </div>
+
+        <!-- Right Column: Portrait Card -->
+        <div class="lg:col-span-5">
+          <div class="max-w-sm mx-auto lg:ml-auto bg-cobalt-700 lg:bg-white rounded-3xl border-2 border-ink p-4 shadow-hard">
+            <div class="photo-card relative rounded-2xl overflow-hidden border-2 border-ink bg-slate-100 aspect-[4/4.5]">
+              <img src="assets/profile.jpg" alt="Kibin Kim Portrait" onerror="handleImgFallback(this, 'KIBIN KIM — PORTRAIT', 'cool')" class="w-full h-full object-cover object-top" />
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                <span class="bg-white/95 border-2 border-ink rounded-full px-3 py-1 text-xs font-extrabold text-ink shadow-hard-sm">
+                  📍 <span class="lang-en">Seoul, KR</span><span class="lang-ko">서울</span>
+                </span>
+                <span class="bg-cobalt-700 text-white border-2 border-ink rounded-full px-3 py-1 text-xs font-extrabold shadow-hard-sm">
+                  EN / KR Native
+                </span>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-ink/95 via-ink/70 to-transparent text-white">
+                <p class="text-[11px] font-mono uppercase tracking-widest text-cobalt-200">
+                  <span class="lang-en">GLOBAL BD & SCM OPERATIONS</span>
+                  <span class="lang-ko">해외사업개발 & 글로벌 수출 SCM</span>
+                </p>
+                <p class="font-display font-bold text-base mt-0.5">
+                  <span class="lang-en">Kibin Kim (김기빈)</span>
+                  <span class="lang-ko">김기빈 (Kibin Kim)</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / KEY ACHIEVEMENTS (5-PHOTO FULL-WIDTH HORIZONTAL STRIP) -->
+  <section id="achievements" class="py-12 sm:py-16 bg-slate-50 border-b-2 border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+        <div>
+          <span class="font-mono font-bold text-xs uppercase tracking-widest text-cobalt-700">01 /</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-ink uppercase">
+            <span class="lang-en">KEY ACHIEVEMENTS</span>
+            <span class="lang-ko">핵심 성과 (KEY ACHIEVEMENTS)</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold text-slate-600">
+          <span class="lang-en">Flagship global stage pitches, institutional awards & $1.5M+ export governance</span>
+          <span class="lang-ko">글로벌 공식 무대 영문 피칭, 정부·기관 수상 및 $1.5M+ 북미 수출 운영 핵심 기록</span>
+        </p>
+      </div>
+
+      <!-- 5-Photo Instant Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Achievement 1 -->
+        <figure class="photo-card group relative rounded-2xl overflow-hidden border-2 border-ink bg-ink shadow-hard-sm aspect-[4/3]">
+          <img src="assets/01_ces_stage.jpg" alt="CES 2026 Stage Pitch" loading="lazy" onerror="handleImgFallback(this, 'CES 2026 Stage Pitch', 'cool')" class="w-full h-full object-cover" />
+          <figcaption class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-ink/95 via-ink/75 to-transparent text-white">
+            <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-cobalt-200">CES 2026 · LAS VEGAS</span>
+            <p class="font-display font-bold text-xs sm:text-sm leading-snug mt-0.5">
+              <span class="lang-en">CES 2026 Korea Pavilion Global Stage Pitch</span>
+              <span class="lang-ko">CES 2026 한국관 공식 무대 영문 피칭</span>
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- Achievement 2 -->
+        <figure class="photo-card group relative rounded-2xl overflow-hidden border-2 border-ink bg-ink shadow-hard-sm aspect-[4/3]">
+          <img src="assets/02_gstar_award.jpg" alt="2025 Gyeonggi G-Star Audition Award" loading="lazy" onerror="handleImgFallback(this, '2025 G-Star Audition Award', 'cool')" class="w-full h-full object-cover" />
+          <figcaption class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-ink/95 via-ink/75 to-transparent text-white">
+            <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">AWARD WINNER · 2025</span>
+            <p class="font-display font-bold text-xs sm:text-sm leading-snug mt-0.5">
+              <span class="lang-en">Gyeonggi G-Star Audition English Pitch Award</span>
+              <span class="lang-ko">경기도 G-STAR 오디션 영문 피칭 수상</span>
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- Achievement 3 -->
+        <figure class="photo-card group relative rounded-2xl overflow-hidden border-2 border-ink bg-ink shadow-hard-sm aspect-[4/3]">
+          <img src="assets/03_usfk_vip.jpg" alt="Camp Humphreys USFK VIP Briefing" loading="lazy" onerror="handleImgFallback(this, 'USFK Camp Humphreys VIP', 'cool')" class="w-full h-full object-cover" />
+          <figcaption class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-ink/95 via-ink/75 to-transparent text-white">
+            <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-cobalt-200">U.S. ARMY OFFICIAL NEWS</span>
+            <p class="font-display font-bold text-xs sm:text-sm leading-snug mt-0.5">
+              <span class="lang-en">Camp Humphreys USFK VIP Tech Briefing</span>
+              <span class="lang-ko">주한미군(캠프 험프리스) VIP 영문 기술 피칭</span>
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- Achievement 4 -->
+        <figure class="photo-card group relative rounded-2xl overflow-hidden border-2 border-ink bg-ink shadow-hard-sm aspect-[4/3]">
+          <img src="assets/04_ibk_europe.jpg" alt="IBK Changgong Europe Selection" loading="lazy" onerror="handleImgFallback(this, 'IBK Changgong Europe', 'cool')" class="w-full h-full object-cover" />
+          <figcaption class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-ink/95 via-ink/75 to-transparent text-white">
+            <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-300">EUROPE ACCELERATOR</span>
+            <p class="font-display font-bold text-xs sm:text-sm leading-snug mt-0.5">
+              <span class="lang-en">IBK Changgong Europe (Germany) Selection</span>
+              <span class="lang-ko">IBK창공 유럽(독일) 액셀러레이팅 최종 선정</span>
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- Achievement 5 -->
+        <figure class="photo-card group relative rounded-2xl overflow-hidden border-2 border-ink bg-ink shadow-hard-sm aspect-[4/3] sm:col-span-2 lg:col-span-1">
+          <img src="assets/05_hscnc_summary.jpg" alt="$1.5M+ Export SCM Governance" loading="lazy" onerror="handleImgFallback(this, '$1.5M+ Export SCM', 'cool')" class="w-full h-full object-cover" />
+          <figcaption class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-ink/95 via-ink/75 to-transparent text-white">
+            <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-cobalt-200">100% ON-TIME DELIVERY</span>
+            <p class="font-display font-bold text-xs sm:text-sm leading-snug mt-0.5">
+              <span class="lang-en">$1.5M+ North American Export Governance</span>
+              <span class="lang-ko">단일 PO $1.5M+ 북미 수출 SCM 100% 납기</span>
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / HYESUNG CNC — STICKY-SPLIT CHAPTER (ONLY 3 DATA DASHBOARD IMAGES) -->
+  <section id="hyesung" class="py-16 sm:py-24 bg-white border-b-2 border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Sticky Column (38% -> 5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+          <div>
+            <span class="font-mono font-bold text-xs uppercase tracking-widest text-cobalt-700">02 /</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-ink mt-1">
+              <span class="lang-en">HYESUNG CNC</span>
+              <span class="lang-ko">㈜혜성씨앤씨 (HYESUNG CNC)</span>
+            </h2>
+            <p class="font-display font-bold text-sm sm:text-base text-cobalt-700 mt-1">
+              <span class="lang-en">Export Logistics & Supply Chain Operations Specialist</span>
+              <span class="lang-ko">마케팅부 해외영업·수출물류 관리 (대리)</span>
+            </p>
+            <p class="font-mono text-xs font-bold text-slate-500 mt-1">
+              <span class="lang-en">AUG 2026 – PRESENT · Seoul, Korea (Optic Fiber Cable Manufacturer & Exporter)</span>
+              <span class="lang-ko">2026.08 – 재직중 · 서울 (광통신 및 특수 통신케이블 제조·글로벌 수출 기업)</span>
+            </p>
+          </div>
+
+          <!-- KPI Card -->
+          <div class="bg-slate-50 border-2 border-ink rounded-2xl p-5 shadow-hard-sm">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <span class="font-mono font-extrabold text-2xl sm:text-3xl text-cobalt-700 block">$1.5M+</span>
+                <span class="text-xs font-bold text-slate-600">
+                  <span class="lang-en">Single North American POs</span>
+                  <span class="lang-ko">단일 북미 수출 PO 규모</span>
+                </span>
+              </div>
+              <div>
+                <span class="font-mono font-extrabold text-2xl sm:text-3xl text-ink block">20+ FEU</span>
+                <span class="text-xs font-bold text-slate-600">
+                  <span class="lang-en">Monthly Ocean Volume</span>
+                  <span class="lang-ko">월평균 해상 컨테이너 물량</span>
+                </span>
+              </div>
+              <div class="pt-3 border-t border-slate-200">
+                <span class="font-mono font-extrabold text-xl sm:text-2xl text-emerald-700 block">100%</span>
+                <span class="text-xs font-bold text-slate-600">
+                  <span class="lang-en">On-Time Delivery (OTD)</span>
+                  <span class="lang-ko">고객사 납기 준수율</span>
+                </span>
+              </div>
+              <div class="pt-3 border-t border-slate-200">
+                <span class="font-mono font-extrabold text-base sm:text-lg text-ink block leading-tight mt-1">Swire & Hapag</span>
+                <span class="text-xs font-bold text-slate-600">
+                  <span class="lang-en">Carrier Re-bookings</span>
+                  <span class="lang-ko">대체 프리미엄 선사 확보</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Concise Bilingual Bullets -->
+          <ul class="space-y-3.5 text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-cobalt-700 mt-2 shrink-0"></span>
+              <span>
+                <strong class="text-ink"><span class="lang-en">North American Trade Lane Governance:</span><span class="lang-ko">북미향 대형 DDP/FOB 수출 운영:</span></strong>
+                <span class="lang-en">Managed end-to-end fulfillment and forwarder coordination across LAX, LGB, Tacoma, Vancouver, Tampa, Savannah, and New York.</span>
+                <span class="lang-ko">미국·캐나다 주요 항만(LAX, LGB, Tacoma, Vancouver, Tampa, Savannah, New York)향 수출 계약 및 포워더 전담 조율.</span>
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-cobalt-700 mt-2 shrink-0"></span>
+              <span>
+                <strong class="text-ink"><span class="lang-en">Roll-Over & Demurrage Mitigation (-8 Days):</span><span class="lang-ko">선적 이월 돌파 및 체선료 차단:</span></strong>
+                <span class="lang-en">Resolved vessel roll-overs and rail congestion via alternate carrier re-bookings and expedited drayage—accelerating delivery by 8 business days with zero demurrage/detention penalties.</span>
+                <span class="lang-ko">선적 이월 및 내륙 철도 지연 시 대체 선사 확보와 트럭킹(Drayage) 우회를 실행해 납기를 8영업일 단축하고 체선료·보관료 리스크 원천 차단.</span>
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-cobalt-700 mt-2 shrink-0"></span>
+              <span>
+                <strong class="text-ink"><span class="lang-en">BI Dashboards & LLM Cut-Off Tracking:</span><span class="lang-ko">물류 대시보드 & LLM 마감 추적:</span></strong>
+                <span class="lang-en">Built interactive Excel/Google Sheets dashboards tracking production, ETD/ETA, freight rates, and revenue alongside a custom LLM workflow hitting 100% of document cut-offs.</span>
+                <span class="lang-ko">생산·선적·운임·매출 통합 대시보드 구축 및 커스텀 LLM 기반 서류 마감(Cut-off) 자동 추적 워크플로우 도입으로 마감 준수율 100% 달성.</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Scrolling Column (62% -> 7 cols): ONLY 3 Data Dashboard Visuals -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
+            <span><span class="lang-en">SUPPLY CHAIN & BI DATA DASHBOARDS (3 ARTIFACTS)</span><span class="lang-ko">수출 물류 및 BI 데이터 대시보드 (3개 핵심 화면)</span></span>
+            <span>HYESUNG CNC</span>
+          </div>
+
+          <!-- Dashboard 1 -->
+          <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+            <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
+              <img src="assets/06_hscnc_dashboard_01.jpg" alt="North American Export Pipeline & Milestone Dashboard" loading="lazy" onerror="handleImgFallback(this, 'Dashboard 01 — North American Export Pipeline', 'cool')" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">DASHBOARD 01 · END-TO-END SCM</span>
+                <p class="font-display font-bold text-sm text-ink">
+                  <span class="lang-en">North American Export Pipeline & Milestone Tracker (Factory Dispatch → ETD/ETA → Payment)</span>
+                  <span class="lang-ko">북미 수출 파이프라인 및 마일스톤 통합 대시보드 (생산 출하 → 선적 ETD/ETA → 대금 정산)</span>
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Dashboard 2 -->
+          <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+            <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
+              <img src="assets/07_hscnc_dashboard_02.jpg" alt="Ocean Freight Rate & Export Revenue Analytics" loading="lazy" onerror="handleImgFallback(this, 'Dashboard 02 — Ocean Freight & Revenue Analytics', 'cool')" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">DASHBOARD 02 · FREIGHT & MARGIN</span>
+                <p class="font-display font-bold text-sm text-ink">
+                  <span class="lang-en">Ocean Freight Rate Comparison & Export Revenue Visualization</span>
+                  <span class="lang-ko">해상 운임(OFC) 추이 비교 및 수출 매출 데이터 시각화 대시보드</span>
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Dashboard 3 -->
+          <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+            <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
+              <img src="assets/08_hscnc_dashboard_03.jpg" alt="Shipment Cut-Off & 100% OTD Compliance Monitor" loading="lazy" onerror="handleImgFallback(this, 'Dashboard 03 — Cut-Off & 100% OTD Monitor', 'cool')" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">DASHBOARD 03 · 100% OTD GOVERNANCE</span>
+                <p class="font-display font-bold text-sm text-ink">
+                  <span class="lang-en">Vessel Schedule, Intermodal Drayage & Cut-Off Compliance Tracker</span>
+                  <span class="lang-ko">선적 일정·내륙 복합운송 및 서류 마감(Cut-off) 100% 준수 트래킹 화면</span>
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / WATA AI — STICKY-SPLIT CHAPTER (9-PHOTO GRID) -->
+  <section id="wata" class="py-16 sm:py-24 bg-slate-50 border-b-2 border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Sticky Column (5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+          <div>
+            <span class="font-mono font-bold text-xs uppercase tracking-widest text-cobalt-700">03 /</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-ink mt-1">
+              <span class="lang-en">WATA AI</span>
+              <span class="lang-ko">㈜와따에이아이 (WATA AI)</span>
+            </h2>
+            <p class="font-display font-bold text-sm sm:text-base text-cobalt-700 mt-1">
+              <span class="lang-en">Global Business Development & Enterprise Sales Manager</span>
+              <span class="lang-ko">사업전략부 해외영업 · 글로벌 비즈니스 매니저 (주임)</span>
+            </p>
+            <p class="font-mono text-xs font-bold text-slate-500 mt-1">
+              <span class="lang-en">FEB 2025 – FEB 2026 · Pangyo, Korea (AI Vision, Digital Twin & 3D LiDAR Solutions)</span>
+              <span class="lang-ko">2025.02 – 2026.02 · 판교 (AI Vision·디지털 트윈·3D LiDAR 물류 및 안전관제 솔루션)</span>
+            </p>
+          </div>
+
+          <!-- KPI Card -->
+          <div class="bg-white border-2 border-ink rounded-2xl p-5 shadow-hard-sm">
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <span class="font-mono font-extrabold text-2xl sm:text-3xl text-cobalt-700 block">800+</span>
+                <span class="text-[11px] font-bold text-slate-600">
+                  <span class="lang-en">Global Prospects</span>
+                  <span class="lang-ko">글로벌 잠재 리드</span>
+                </span>
+              </div>
+              <div>
+                <span class="font-mono font-extrabold text-2xl sm:text-3xl text-ink block">50</span>
+                <span class="text-[11px] font-bold text-slate-600">
+                  <span class="lang-en">Discoveries</span>
+                  <span class="lang-ko">심층 디스커버리</span>
+                </span>
+              </div>
+              <div>
+                <span class="font-mono font-extrabold text-2xl sm:text-3xl text-ink block">14</span>
+                <span class="text-[11px] font-bold text-slate-600">
+                  <span class="lang-en">SLA Proposals</span>
+                  <span class="lang-ko">공식 SLA 제안</span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3.5 pt-3.5 border-t border-slate-200 flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-ink">
+                <span class="lang-en">Samsung SDS & LX Pantos PoCs</span>
+                <span class="lang-ko">삼성SDS · LX판토스 PoC 실증</span>
+              </span>
+              <span class="bg-emerald-100 text-emerald-900 border border-ink font-mono font-bold text-xs px-2.5 py-0.5 rounded-md">
+                +27% Speed · 0% Error
+              </span>
+            </div>
+          </div>
+
+          <!-- Concise Bilingual Bullets -->
+          <ul class="space-y-3.5 text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-cobalt-700 mt-2 shrink-0"></span>
+              <span>
+                <strong class="text-ink"><span class="lang-en">Global Outbound & 4 Flagship Expos:</span><span class="lang-ko">4대 글로벌 전시회 및 아웃바운드 개척:</span></strong>
+                <span class="lang-en">Directed pre-/post-event outbound campaigns across CES, MWC, GITEX, and ATxSG—converting 800+ global buyers into 50 qualified discoveries and 14 SLA proposals.</span>
+                <span class="lang-ko">CES, MWC, GITEX, ATxSG 부스 총괄 및 사전·사후 아웃바운드 캠페인으로 800+ 잠재 바이어 발굴, 50건 디스커버리 및 14건 공식 SLA 제안 성사.</span>
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-cobalt-700 mt-2 shrink-0"></span>
+              <span>
+                <strong class="text-ink"><span class="lang-en">Enterprise, Defense & Global RFPs:</span><span class="lang-ko">대기업·주한미군 VIP 피칭 및 해외 RFP:</span></strong>
+                <span class="lang-en">Pitched Walmart & Sam's Club executives at CES 2026, U.S. Forces Korea (Camp Humphreys) VIPs, and authored English RFPs for Qatar Rail & Dubai Coca-Cola Arena.</span>
+                <span class="lang-ko">CES 2026 월마트·샘스클럽 임원 피칭, 주한미군 VIP 기술 브리핑(미군 인트라넷 등재), 카타르 철도·두바이 코카콜라 아레나 영문 RFP 제안 수행.</span>
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-cobalt-700 mt-2 shrink-0"></span>
+              <span>
+                <strong class="text-ink"><span class="lang-en">PoC ROI Proof, TIPS & European Selection:</span><span class="lang-ko">PoC 정량 검증, TIPS 및 해외 액셀러레이팅:</span></strong>
+                <span class="lang-en">Validated +27% loading speed & 0% error rate for Samsung SDS/LX Pantos, supported 2025 TIPS R&D selection, and won IBK Changgong Europe & G-Star Audition honors.</span>
+                <span class="lang-ko">삼성SDS·LX판토스 현장 데이터 분석('속도 27% 향상·오류 0%'), 2025 TIPS 과제 선정 기여, IBK창공 유럽(독일) 선정 및 G-STAR 오디션 수상 달성.</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Scrolling Column (7 cols): 9-Photo Grid -->
+        <div class="lg:col-span-7">
+          <div class="flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider text-slate-500 mb-4">
+            <span><span class="lang-en">FIELD EXECUTION & PITCHING LOGS (9 PHOTOS)</span><span class="lang-ko">글로벌 현장 및 피칭 레코드 (9개 사진)</span></span>
+            <span>WATA AI</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <!-- WATA 1 -->
+            <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/09_wata_01.jpg" alt="CES 2026 Booth Showcase" loading="lazy" onerror="handleImgFallback(this, 'WATA 01 — CES 2026 Booth', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">CES 2026 3D LiDAR & AI Vision Booth</span>
+                <span class="lang-ko">CES 2026 3D LiDAR · AI 비전 부스</span>
+              </figcaption>
+            </figure>
+
+            <!-- WATA 2 -->
+            <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/10_wata_02.jpg" alt="Walmart & Sam's Club Briefing" loading="lazy" onerror="handleImgFallback(this, 'WATA 02 — Walmart & Sams Club', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">Walmart & Sam's Club Executive Briefing</span>
+                <span class="lang-ko">월마트·샘스클럽 임원진 비즈니스 미팅</span>
+              </figcaption>
+            </figure>
+
+            <!-- WATA 3 -->
+            <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/11_wata_03.jpg" alt="Camp Humphreys USFK Pitch" loading="lazy" onerror="handleImgFallback(this, 'WATA 03 — Camp Humphreys VIP', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">Camp Humphreys US Army VIP Pitch</span>
+                <span class="lang-ko">캠프 험프리스 주한미군 VIP 기술 피칭</span>
+              </figcaption>
+            </figure>
+
+            <!-- WATA 4 -->
+            <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/12_wata_04.jpg" alt="2025 G-Star Audition Award" loading="lazy" onerror="handleImgFallback(this, 'WATA 04 — G-Star Award', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">2025 Gyeonggi G-Star Audition Award</span>
+                <span class="lang-ko">2025 경기도 G-STAR 오디션 수상</span>
+              </figcaption>
+            </figure>
+
+            <!-- WATA 5 -->
+            <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/13_wata_05.jpg" alt="IBK Changgong Europe" loading="lazy" onerror="handleImgFallback(this, 'WATA 05 — IBK Europe', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">IBK Changgong Europe (Germany) Pitch</span>
+                <span class="lang-ko">IBK창공 유럽(독일) 액셀러레이팅 선정</span>
+              </figcaption>
+            </figure>
+
+            <!-- WATA 6 -->
+            <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/14_wata_06.jpg" alt="Samsung SDS & LX Pantos PoC" loading="lazy" onerror="handleImgFallback(this, 'WATA 06 — SDS & Pantos PoC', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">Samsung SDS & LX Pantos PoC Validation</span>
+                <span class="lang-ko">삼성SDS·LX판토스 현장 PoC 실증 검증</span>
+              </figcaption>
+            </figure>
+
+            <!-- WATA 7 -->
+            <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/15_wata_07.jpg" alt="MWC Barcelona Exhibition" loading="lazy" onerror="handleImgFallback(this, 'WATA 07 — MWC Barcelona', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">MWC Barcelona European Partner Outreach</span>
+                <span class="lang-ko">MWC 바르셀로나 유럽 바이어 상담</span>
+              </figcaption>
+            </figure>
+
+            <!-- WATA 8 -->
+            <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/16_wata_08.jpg" alt="GITEX Dubai Enterprise Meetings" loading="lazy" onerror="handleImgFallback(this, 'WATA 08 — GITEX Dubai', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">GITEX Dubai & Middle East RFP Pipeline</span>
+                <span class="lang-ko">GITEX 두바이 부스 운영 및 중동 RFP 협의</span>
+              </figcaption>
+            </figure>
+
+            <!-- WATA 9 -->
+            <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/17_wata_09.jpg" alt="ATxSG Singapore APAC BD" loading="lazy" onerror="handleImgFallback(this, 'WATA 09 — ATxSG Singapore', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">ATxSG Singapore APAC Distributor Talks</span>
+                <span class="lang-ko">ATxSG 싱가포르 APAC 파트너십 협의</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / GLOBAL B2B PARTNERING & TECHNICAL INTERPRETING — STICKY-SPLIT CHAPTER (6-PHOTO GRID) -->
+  <section id="interpreting" class="py-16 sm:py-24 bg-white border-b-2 border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Sticky Column (5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+          <div>
+            <span class="font-mono font-bold text-xs uppercase tracking-widest text-cobalt-700">04 /</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-ink mt-1">
+              <span class="lang-en">Global B2B Partnering & Technical Interpreting</span>
+              <span class="lang-ko">글로벌 B2B 파트너링 & 테크니컬 통번역</span>
+            </h2>
+            <p class="font-display font-bold text-sm sm:text-base text-cobalt-700 mt-1">
+              <span class="lang-en">Freelance B2B Commercial Interpreter & VIP Protocol Specialist</span>
+              <span class="lang-ko">국제 박람회 B2B 비즈니스 통역 · 외교 VIP 의전 · 기술 번역</span>
+            </p>
+            <p class="font-mono text-xs font-bold text-slate-500 mt-1">
+              <span class="lang-en">OCT 2019 – OCT 2024 · Logistics, Healthcare, Food & Diplomatic Summits</span>
+              <span class="lang-ko">2019.10 – 2024.10 · 물류·헬스케어·식품 박람회 및 국제정상회의 의전</span>
+            </p>
+          </div>
+
+          <div class="bg-slate-50 border-2 border-ink rounded-2xl p-5 shadow-hard-sm">
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-cobalt-700 text-white text-xs font-mono font-bold px-2.5 py-1 rounded-md">Korea MAT & Pack</span>
+              <span class="bg-ink text-white text-xs font-mono font-bold px-2.5 py-1 rounded-md">KHF Medical</span>
+              <span class="bg-white text-ink border border-ink text-xs font-mono font-bold px-2.5 py-1 rounded-md">Seoul Food</span>
+              <span class="bg-white text-ink border border-ink text-xs font-mono font-bold px-2.5 py-1 rounded-md">World Ocean Forum</span>
+              <span class="bg-white text-ink border border-ink text-xs font-mono font-bold px-2.5 py-1 rounded-md">ASEAN-ROK Summit</span>
+            </div>
+          </div>
+
+          <ul class="space-y-3.5 text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-cobalt-700 mt-2 shrink-0"></span>
+              <span>
+                <strong class="text-ink"><span class="lang-en">Logistics & Industrial B2B Matching:</span><span class="lang-ko">물류·패키징 B2B 비즈니스 매칭:</span></strong>
+                <span class="lang-en">Facilitated commercial and technical equipment negotiations at Korea MAT & Pack 2024 for Dupre Logistics (USA) and P.S. Packaging India.</span>
+                <span class="lang-ko">Korea MAT & Pack 2024에서 미국 물류기업 Dupre Logistics 및 인도 P.S. Packaging India 전담 기술·계약 조건 통역 수행.</span>
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-cobalt-700 mt-2 shrink-0"></span>
+              <span>
+                <strong class="text-ink"><span class="lang-en">Healthcare & Sustainable Food Trade Shows:</span><span class="lang-ko">헬스케어·친환경 식품 수출입 상담:</span></strong>
+                <span class="lang-en">Led technical Q&A and buyer matching for Juno Health (USA) at KHF 2024 and Ozganics (Australia) at Seoul Food 2024.</span>
+                <span class="lang-ko">KHF 2024 미국 의료기업 Juno Health 기술 Q&A 및 Seoul Food 2024 호주 친환경 식품기업 Ozganics 바이어 매칭 전담.</span>
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-cobalt-700 mt-2 shrink-0"></span>
+              <span>
+                <strong class="text-ink"><span class="lang-en">Diplomatic VIP Protocol & Technical QA:</span><span class="lang-ko">국제정상회의 VIP 의전 및 기술 로컬라이징:</span></strong>
+                <span class="lang-en">Managed diplomatic protocol and English keynote QA at ASEAN-ROK Commemorative Summit, 14th World Ocean Forum, UN Memorial Day, and 100+ K-MOOC lectures via Voithru.</span>
+                <span class="lang-ko">한·아세안 특별정상회의, 제14회 세계해양포럼, UN 기념의 날 영미권 VIP 의전 및 보이스루(Voithru) K-MOOC 학술 콘텐츠 100건 이상 영문 번역.</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Scrolling Column (7 cols): 6-Photo Grid -->
+        <div class="lg:col-span-7">
+          <div class="flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider text-slate-500 mb-4">
+            <span><span class="lang-en">TRADE SHOW & SUMMIT PROTOCOL LOGS (6 PHOTOS)</span><span class="lang-ko">국제 박람회 및 정상회의 의전 현장 (6개 사진)</span></span>
+            <span>2019 – 2024</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/18_interp_01.jpg" alt="Korea MAT Dupre Logistics" loading="lazy" onerror="handleImgFallback(this, '18 — Dupre Logistics (Korea MAT)', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">Korea MAT 2024 — Dupre Logistics (USA)</span>
+                <span class="lang-ko">Korea MAT 2024 — 미국 Dupre Logistics</span>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/19_interp_02.jpg" alt="KHF 2024 Juno Health" loading="lazy" onerror="handleImgFallback(this, '19 — Juno Health (KHF 2024)', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">KHF 2024 — Juno Health Medical Tech</span>
+                <span class="lang-ko">KHF 2024 — 미국 Juno Health 기술 통역</span>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/20_interp_03.jpg" alt="Seoul Food 2024 Ozganics" loading="lazy" onerror="handleImgFallback(this, '20 — Ozganics (Seoul Food)', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">Seoul Food 2024 — Ozganics (Australia)</span>
+                <span class="lang-ko">Seoul Food 2024 — 호주 Ozganics 매칭</span>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/21_interp_04.jpg" alt="World Ocean Forum" loading="lazy" onerror="handleImgFallback(this, '21 — World Ocean Forum', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">14th World Ocean Forum Keynote & Protocol</span>
+                <span class="lang-ko">제14회 세계해양포럼 공식 통역·기조연설 감수</span>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/22_interp_05.jpg" alt="UN Memorial Day VIP Protocol" loading="lazy" onerror="handleImgFallback(this, '22 — UN Memorial Day VIP', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">UN Memorial Day Diplomatic VIP Escort</span>
+                <span class="lang-ko">UN 기념의 날 영미권 외교·군사 VIP 의전</span>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+              <div class="aspect-[4/3] overflow-hidden bg-ink border-b-2 border-ink">
+                <img src="assets/23_interp_06.jpg" alt="ASEAN-ROK Summit & K-MOOC" loading="lazy" onerror="handleImgFallback(this, '23 — ASEAN-ROK & K-MOOC', 'cool')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-ink leading-snug">
+                <span class="lang-en">ASEAN-ROK Summit & K-MOOC Localization</span>
+                <span class="lang-ko">한·아세안 특별정상회의 및 K-MOOC 번역</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / EDUCATION, CERTIFICATIONS & TECHNICAL STACK (ZERO IMAGE PLACEHOLDERS) -->
+  <section id="education" class="py-16 sm:py-24 bg-slate-50 border-b-2 border-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono font-bold text-xs uppercase tracking-widest text-cobalt-700">05 /</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-ink mt-1">
+          <span class="lang-en">Education, Certifications & Technical Stack</span>
+          <span class="lang-ko">학력, 공인 자격 및 핵심 기술 스택</span>
+        </h2>
+      </div>
+
+      <!-- 3-Column Clean Typographic Grid (No Image Placeholders) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Column 1: Academic Background -->
+        <div class="bg-white border-2 border-ink rounded-2xl p-6 shadow-hard-sm flex flex-col justify-between space-y-5">
+          <div>
+            <span class="inline-block bg-cobalt-50 text-cobalt-800 border border-ink rounded-full px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider mb-4">
+              <span class="lang-en">ACADEMIC BACKGROUND</span>
+              <span class="lang-ko">학력 및 해외 수학</span>
+            </span>
+
+            <div class="space-y-4">
+              <div class="pb-4 border-b border-slate-200">
+                <span class="font-mono text-xs font-bold text-cobalt-700">2016.03 – 2022.02</span>
+                <h3 class="font-display font-extrabold text-base text-ink mt-0.5">
+                  <span class="lang-en">Busan University of Foreign Studies</span>
+                  <span class="lang-ko">부산외국어대학교</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  <span class="lang-en">B.A. in English Translation, Film & Content Creation (GPA: 3.74 / 4.5) · Senior Managing Editor, <em>The Woesung Times</em></span>
+                  <span class="lang-ko">영어학과 학사 졸업 (평점 3.74 / 4.5) · 교내 영자신문사(The Woesung Times) 부장기자·편집장</span>
+                </p>
+              </div>
+
+              <div class="pb-4 border-b border-slate-200">
+                <span class="font-mono text-xs font-bold text-slate-500">2012.03 – 2015.03</span>
+                <h3 class="font-display font-extrabold text-base text-ink mt-0.5">
+                  <span class="lang-en">Busan International High School</span>
+                  <span class="lang-ko">부산국제고등학교</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  <span class="lang-en">Humanities Division, Graduated</span>
+                  <span class="lang-ko">인문계열 졸업</span>
+                </p>
+              </div>
+
+              <div>
+                <span class="font-mono text-xs font-bold text-slate-500">2000.03 – 2010.06</span>
+                <h3 class="font-display font-extrabold text-base text-ink mt-0.5">
+                  <span class="lang-en">Kunming International Academy (China)</span>
+                  <span class="lang-ko">중국 쿤밍국제학교 (KIA)</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  <span class="lang-en">Completed 10-year English-medium international curriculum</span>
+                  <span class="lang-ko">10년간 영미권 국제학교 정규 영어 교육과정 이수</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Languages, Certifications & 2026 Upskilling -->
+        <div class="bg-white border-2 border-ink rounded-2xl p-6 shadow-hard-sm flex flex-col justify-between space-y-5">
+          <div>
+            <span class="inline-block bg-cobalt-50 text-cobalt-800 border border-ink rounded-full px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider mb-4">
+              <span class="lang-en">LANGUAGES & 2026 CERTIFICATIONS</span>
+              <span class="lang-ko">공인 어학 & 2026 역량개발 수료</span>
+            </span>
+
+            <!-- Language Scores -->
+            <div class="grid grid-cols-2 gap-3 mb-5">
+              <div class="bg-cobalt-700 text-white border-2 border-ink rounded-xl p-3.5">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-cobalt-200 block">2024.11</span>
+                <span class="font-mono font-extrabold text-xl block mt-0.5">TOEIC 980</span>
+                <span class="text-[11px] text-cobalt-100"><span class="lang-en">Native-Level Fluency</span><span class="lang-ko">비즈니스 네이티브</span></span>
+              </div>
+              <div class="bg-ink text-white border-2 border-ink rounded-xl p-3.5">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">iBT SCORE</span>
+                <span class="font-mono font-extrabold text-xl block mt-0.5">TOEFL 116</span>
+                <span class="text-[11px] text-slate-300"><span class="lang-en">Executive Pitching</span><span class="lang-ko">영문 IR·협상 전담</span></span>
+              </div>
+            </div>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
+              <li class="flex items-start gap-2">
+                <span class="text-cobalt-700 font-bold">✓</span>
+                <span>
+                  <strong class="text-ink"><span class="lang-en">SQL Data Analysis & Funnel Analytics (2026):</span><span class="lang-ko">SQL 활용 데이터 추출·퍼널 분석 수료 (2026):</span></strong>
+                  <span class="lang-en">Logistics bottleneck & multi-stage funnel SQL querying (Dobong-gu Office).</span>
+                  <span class="lang-ko">물류센터 작업 지연·병목 구간 식별 SQL 분석 과정 수료 (도봉구청).</span>
+                </span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cobalt-700 font-bold">✓</span>
+                <span>
+                  <strong class="text-ink"><span class="lang-en">Tableau Logistics KPI Visualization (2026):</span><span class="lang-ko">Tableau 데이터 시각화 과정 수료 (2026):</span></strong>
+                  <span class="lang-en">Interactive supply chain KPI dashboarding (Dobong-gu Office).</span>
+                  <span class="lang-ko">물류 공정 모니터링 인터랙티브 대시보드 구현 과정 수료 (도봉구청).</span>
+                </span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cobalt-700 font-bold">✓</span>
+                <span>
+                  <strong class="text-ink"><span class="lang-en">Generative AI Workflow Automation (2026):</span><span class="lang-ko">생성형 AI 실무 스킬업 수료 (2026):</span></strong>
+                  <span class="lang-en">Gemini Pro, NotebookLM & automated document tracking bots (Seoul City / Mapo Youth Naru).</span>
+                  <span class="lang-ko">Gemini Pro·NotebookLM 및 반복 업무 자동화 챗봇 구축 (서울시청·마포청년나루).</span>
+                </span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cobalt-700 font-bold">✓</span>
+                <span>
+                  <span class="lang-en">Korean (Native) · Chinese (Basic Conversational) · Class 2 Driver's License (VIP Escort Ready)</span>
+                  <span class="lang-ko">한국어 (모국어) · 중국어 (기초 회화·작문) · 2종 보통 운전면허 (바이어 의전 가능)</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Column 3: Technical Stack & Official Press References -->
+        <div class="bg-white border-2 border-ink rounded-2xl p-6 shadow-hard-sm flex flex-col justify-between space-y-6">
+          <div>
+            <span class="inline-block bg-cobalt-50 text-cobalt-800 border border-ink rounded-full px-3 py-1 text-[11px] font-mono font-bold uppercase tracking-wider mb-4">
+              <span class="lang-en">TECHNICAL STACK & OFFICIAL PRESS</span>
+              <span class="lang-ko">보유 툴 스택 & 공식 언론보도</span>
+            </span>
+
+            <!-- Tool Pills -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-3 py-1.5 rounded-lg border-2 border-ink bg-slate-50 font-mono font-bold text-xs text-ink">SQL</span>
+              <span class="px-3 py-1.5 rounded-lg border-2 border-ink bg-slate-50 font-mono font-bold text-xs text-ink">Tableau</span>
+              <span class="px-3 py-1.5 rounded-lg border-2 border-ink bg-slate-50 font-mono font-bold text-xs text-ink">Power BI</span>
+              <span class="px-3 py-1.5 rounded-lg border-2 border-ink bg-slate-50 font-mono font-bold text-xs text-ink">Advanced Excel / Sheets</span>
+              <span class="px-3 py-1.5 rounded-lg border-2 border-ink bg-slate-50 font-mono font-bold text-xs text-ink">Amaranth ERP</span>
+              <span class="px-3 py-1.5 rounded-lg border-2 border-ink bg-cobalt-50 font-mono font-bold text-xs text-cobalt-800">Gemini Pro & NotebookLM</span>
+              <span class="px-3 py-1.5 rounded-lg border-2 border-ink bg-slate-50 font-mono font-bold text-xs text-ink">Adobe Creative Suite</span>
+            </div>
+
+            <!-- Verified Press References -->
+            <div class="pt-4 border-t border-slate-200 space-y-2.5">
+              <p class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
+                <span class="lang-en">VERIFIED INSTITUTIONAL MEDIA</span>
+                <span class="lang-ko">공식 기관·언론 보도 레퍼런스</span>
+              </p>
+              <a href="https://www.army.mil/article/284557/afsbn_korea_leads_ai_warehouse_management_professional_development_for_the_future_army" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-slate-300 hover:border-ink bg-slate-50 transition-colors">
+                <span class="text-[10px] font-mono font-bold text-cobalt-700 block">U.S. ARMY OFFICIAL (ARMY.MIL) ↗</span>
+                <span class="text-xs font-bold text-ink leading-snug block mt-0.5">AFSBn-Korea leads AI warehouse management development for the future Army</span>
+              </a>
+              <a href="https://gulfnews.com/your-money/cryptocurrency/nfts-can-be-rented-3d-and-abstract-art-can-be-turned-into-nfts-gulf-news-event-exhibitors-speak-1.1656250658728" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-slate-300 hover:border-ink bg-slate-50 transition-colors">
+                <span class="text-[10px] font-mono font-bold text-cobalt-700 block">GULF NEWS DUBAI ↗</span>
+                <span class="text-xs font-bold text-ink leading-snug block mt-0.5">Gulf News Event Exhibitors Speak — Cross-Border Digital Showcase</span>
+              </a>
+              <a href="https://startuprecipe.co.kr/archives/5748132" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-slate-300 hover:border-ink bg-slate-50 transition-colors">
+                <span class="text-[10px] font-mono font-bold text-cobalt-700 block">STARTUP RECIPE ↗</span>
+                <span class="text-xs font-bold text-ink leading-snug block mt-0.5">2025 경기창업공모 'G-스타 오디션' 결선 수상 보도</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / PRIVATE LIFE — WARM EDITORIAL TRANSITION (COMPLEMENTARY WARM ALABASTER & TERRACOTTA SCHEME) -->
+  <section id="private-life" class="py-16 sm:py-24 bg-warm-bg bg-warm-dots text-warm-ink border-b-2 border-warm-ink transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Sticky Column (5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-warm-soft border-2 border-warm-ink rounded-full px-3.5 py-1.5 shadow-hard-warm-sm">
+            <span class="w-2 h-2 rounded-full bg-warm-accent animate-pulse"></span>
+            <span class="text-xs font-mono font-extrabold uppercase tracking-wider text-warm-accent">
+              06 / PRIVATE MODE · BEYOND THE DESK
+            </span>
+          </div>
+
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight text-warm-ink">
+            <span class="lang-en">Driven by Growth and Breaking Limits, I'm <span class="text-warm-accent">Kibin Kim</span>.</span>
+            <span class="lang-ko">어제보다 더 나은 나를 만들어가는, <br /><span class="text-warm-accent">김기빈</span>입니다.</span>
+          </h2>
+
+          <div class="space-y-4 text-sm sm:text-base text-warm-muted leading-relaxed font-medium">
+            <p>
+              <span class="lang-en">I believe continuous personal growth is the ultimate value in both life and career. For me, music, photography, cycling, and golf are more than just relaxation—they are fields where I constantly expand my limits.</span>
+              <span class="lang-ko">저는 일과 삶 모두에서 '멈추지 않는 성장'을 가장 중요한 가치로 믿습니다. 음악, 사진, 사이클링, 골프는 저에게 단순한 휴식을 넘어, 매일 조금씩 나의 한계를 넓혀가는 또 다른 도전의 무대입니다.</span>
+            </p>
+            <p>
+              <span class="lang-en">In particular, <strong class="text-warm-ink">playing the acoustic guitar for over 15 years</strong> mirrors my journey of dedication and self-improvement. From my student days and military service to my professional career, I have constantly pushed myself by planning and directing live stages—recently orchestrating an official busking performance at Hangang Seoul Battleship Park. That same 15-year grit shapes my focus on the golf course and endurance in long-distance cycling.</span>
+              <span class="lang-ko">특히 <strong class="text-warm-ink">15년이 넘는 시간 동안 잡아온 통기타</strong>는 제 몰입과 성장의 역사를 그대로 담고 있습니다. 학창 시절부터 군대, 대학교, 그리고 직장에 이르기까지 늘 새로운 무대를 기획하며 주도적으로 성장해 왔고, 최근에는 한강 서울함 공원 버스킹을 성공시키며 한 단계를 더 뛰어넘었습니다. 하나의 악기를 15년간 깊이 있게 파고든 끈기는 골프와 사이클링에서도 늘 나 자신을 한 뼘 더 자라나게 만드는 원동력이 됩니다.</span>
+            </p>
+          </div>
+
+          <!-- Warm Editorial Quote Card -->
+          <blockquote class="bg-warm-card border-2 border-warm-ink rounded-2xl p-6 shadow-hard-warm">
+            <p class="font-serif italic text-2xl sm:text-3xl font-bold text-warm-ink leading-snug">
+              "It doesn't get better.<br />You get better."
+            </p>
+            <footer class="mt-3 text-xs font-mono font-extrabold uppercase tracking-widest text-warm-accent">
+              — JOAN RIVERS —
+            </footer>
+          </blockquote>
+
+          <!-- Hobby Tags -->
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-white border-2 border-warm-ink rounded-xl px-3 py-1.5 text-xs font-extrabold text-warm-ink shadow-hard-warm-sm">🎸 <span class="lang-en">15+ Yrs Acoustic Guitar</span><span class="lang-ko">15년+ 통기타 & 버스킹</span></span>
+            <span class="bg-white border-2 border-warm-ink rounded-xl px-3 py-1.5 text-xs font-extrabold text-warm-ink shadow-hard-warm-sm">⛳ <span class="lang-en">Golf</span><span class="lang-ko">골프</span></span>
+            <span class="bg-white border-2 border-warm-ink rounded-xl px-3 py-1.5 text-xs font-extrabold text-warm-ink shadow-hard-warm-sm">🚴 <span class="lang-en">Cycling</span><span class="lang-ko">사이클링</span></span>
+            <span class="bg-white border-2 border-warm-ink rounded-xl px-3 py-1.5 text-xs font-extrabold text-warm-ink shadow-hard-warm-sm">📷 <span class="lang-en">Photography</span><span class="lang-ko">사진 촬영</span></span>
+          </div>
+        </div>
+
+        <!-- Right Scrolling Column (7 cols): 7-Photo Warm Collage -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Featured Wide Acoustic Guitar Photo -->
+          <figure class="photo-card bg-warm-card border-2 border-warm-ink rounded-2xl overflow-hidden shadow-hard-warm">
+            <div class="aspect-video overflow-hidden bg-warm-ink border-b-2 border-warm-ink">
+              <img src="assets/private_1.jpg" alt="Acoustic Guitar Performance" loading="lazy" onerror="handleImgFallback(this, 'Private 01 — Acoustic Guitar & Busking', 'warm')" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-3.5 text-xs font-bold text-warm-ink flex items-center justify-between">
+              <span><span class="lang-en">Live Acoustic Guitar Session & Hangang Park Busking</span><span class="lang-ko">어쿠스틱 기타 라이브 & 한강 서울함 공원 버스킹</span></span>
+              <span class="font-mono text-[11px] text-warm-accent">15+ YEARS</span>
+            </figcaption>
+          </figure>
+
+          <!-- 2-Column Square Grid: Golf & Cycling -->
+          <div class="grid grid-cols-2 gap-4">
+            <figure class="photo-card bg-warm-card border-2 border-warm-ink rounded-2xl overflow-hidden shadow-hard-warm-sm">
+              <div class="aspect-square overflow-hidden bg-warm-ink border-b-2 border-warm-ink">
+                <img src="assets/private_2.jpg" alt="Golf Practice" loading="lazy" onerror="handleImgFallback(this, 'Private 02 — Golf', 'warm')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-warm-ink">
+                <span class="lang-en">Golf — Precision & Etiquette</span>
+                <span class="lang-ko">골프 — 집중력과 매너</span>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card bg-warm-card border-2 border-warm-ink rounded-2xl overflow-hidden shadow-hard-warm-sm">
+              <div class="aspect-square overflow-hidden bg-warm-ink border-b-2 border-warm-ink">
+                <img src="assets/private_3.jpg" alt="Cycling" loading="lazy" onerror="handleImgFallback(this, 'Private 03 — Cycling', 'warm')" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="p-3 text-xs font-bold text-warm-ink">
+                <span class="lang-en">Cycling — Pushing Endurance</span>
+                <span class="lang-ko">사이클링 — 한계를 넘는 지구력</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Wide Photography Photo -->
+          <figure class="photo-card bg-warm-card border-2 border-warm-ink rounded-2xl overflow-hidden shadow-hard-warm">
+            <div class="aspect-video overflow-hidden bg-warm-ink border-b-2 border-warm-ink">
+              <img src="assets/private_4.jpg" alt="Photography" loading="lazy" onerror="handleImgFallback(this, 'Private 04 — Photography', 'warm')" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-3.5 text-xs font-bold text-warm-ink">
+              <span class="lang-en">Photography — Capturing Perspectives Across Cities</span>
+              <span class="lang-ko">사진 촬영 — 도시와 현장의 시선을 기록하다</span>
+            </figcaption>
+          </figure>
+
+          <!-- 3-Column Portrait Strip (private_5, private_6, private_7) -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            <figure class="photo-card bg-warm-card border-2 border-warm-ink rounded-2xl overflow-hidden shadow-hard-warm-sm">
+              <div class="aspect-[3/4] overflow-hidden bg-warm-ink">
+                <img src="assets/private_5.jpg" alt="Private Snapshot 5" loading="lazy" onerror="handleImgFallback(this, 'Private 05', 'warm')" class="w-full h-full object-cover" />
+              </div>
+            </figure>
+            <figure class="photo-card bg-warm-card border-2 border-warm-ink rounded-2xl overflow-hidden shadow-hard-warm-sm">
+              <div class="aspect-[3/4] overflow-hidden bg-warm-ink">
+                <img src="assets/private_6.jpg" alt="Private Snapshot 6" loading="lazy" onerror="handleImgFallback(this, 'Private 06', 'warm')" class="w-full h-full object-cover" />
+              </div>
+            </figure>
+            <figure class="photo-card bg-warm-card border-2 border-warm-ink rounded-2xl overflow-hidden shadow-hard-warm-sm">
+              <div class="aspect-[3/4] overflow-hidden bg-warm-ink">
+                <img src="assets/private_7.jpg" alt="Private Snapshot 7" loading="lazy" onerror="handleImgFallback(this, 'Private 07', 'warm')" class="w-full h-full object-cover" />
+              </div>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WARM-THEMED CONTACT & AUTHENTICITY FOOTER -->
+  <footer id="contact" class="bg-warm-card text-warm-ink py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white border-2 border-warm-ink rounded-3xl p-8 sm:p-12 shadow-hard-warm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="max-w-2xl">
+          <span class="inline-block bg-warm-soft text-warm-accent border border-warm-ink rounded-full px-3 py-1 text-xs font-mono font-extrabold uppercase tracking-wider mb-3">
+            <span class="lang-en">LET'S CONNECT</span>
+            <span class="lang-ko">네트워킹 & 포지션 문의</span>
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-warm-ink">
+            <span class="lang-en">Pioneering Global Supply Chains & Enterprise B2B Growth Together.</span>
+            <span class="lang-ko">글로벌 공급망과 엔터프라이즈 B2B 성장을 함께 개척합니다.</span>
+          </h2>
+          <p class="mt-3 text-warm-muted text-sm sm:text-base font-medium">
+            <span class="lang-en">Available for Global Business Development, Enterprise B2B Sales, and International Supply Chain Operations roles.</span>
+            <span class="lang-ko">해외사업개발(Global BD), 엔터프라이즈 B2B 세일즈 및 글로벌 수출입 SCM 포지션 제안을 환영합니다.</span>
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          <button onclick="copyEmail()" class="inline-flex items-center justify-center gap-2 bg-warm-accent hover:bg-warm-accentHover text-white font-display font-bold text-sm px-5 py-3.5 rounded-xl border-2 border-warm-ink shadow-hard-warm-sm transition-all cursor-pointer">
+            <span>✉️ kibz.here@gmail.com</span>
+            <span class="text-xs bg-white/20 px-2 py-0.5 rounded"><span class="lang-en">Copy</span><span class="lang-ko">복사</span></span>
+          </button>
+
+          <a href="tel:+821033511995" class="inline-flex items-center justify-center gap-2 bg-warm-bg hover:bg-warm-soft text-warm-ink font-display font-bold text-sm px-5 py-3.5 rounded-xl border-2 border-warm-ink shadow-hard-warm-sm transition-all">
+            <span>📞 +82 010-3351-1995</span>
+          </a>
+
+          <a href="https://kibz95.github.io/profile_26" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-warm-ink hover:bg-stone-800 text-white font-display font-bold text-sm px-5 py-3.5 rounded-xl border-2 border-warm-ink shadow-hard-warm-sm transition-all">
+            <span>GitHub Profile ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-warm-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warm-muted">
+        <p>© 2026 Kibin Kim (김기빈). All Rights Reserved.</p>
+        <p class="text-center sm:text-right">
+          <span class="lang-en">All photographs on this page are authentic, non-AI-generated field & personal records.</span>
+          <span class="lang-ko">본 페이지의 모든 이미지는 AI로 생성되지 않은 실제 현장 및 촬영 자산입니다.</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Bilingual Toggle (EN / KR) with URL query sync (?lang=en / ?lang=ko)
+    function setLanguage(lang, silent = false) {
+      const body = document.body;
+      const btnEn = document.getElementById('btn-en');
+      const btnKo = document.getElementById('btn-ko');
+
+      if (lang === 'ko') {
+        body.classList.remove('lang-en');
+        body.classList.add('lang-ko');
+        document.documentElement.lang = 'ko';
+        btnKo.className = "px-3 py-1 rounded-full text-xs font-extrabold tracking-wide transition-all bg-ink text-white cursor-pointer";
+        btnEn.className = "px-3 py-1 rounded-full text-xs font-extrabold tracking-wide transition-all text-slate-600 hover:text-ink cursor-pointer";
+        if (!silent) showToast("국문(KR) 버전으로 전환되었습니다.");
+      } else {
+        body.classList.remove('lang-ko');
+        body.classList.add('lang-en');
+        document.documentElement.lang = 'en';
+        btnEn.className = "px-3 py-1 rounded-full text-xs font-extrabold tracking-wide transition-all bg-ink text-white cursor-pointer";
+        btnKo.className = "px-3 py-1 rounded-full text-xs font-extrabold tracking-wide transition-all text-slate-600 hover:text-ink cursor-pointer";
+        if (!silent) showToast("Switched to English (EN) version.");
+      }
+
+      if (window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState({}, '', url.toString());
+      }
+    }
+
+    // Sync button highlight on load if ?lang=ko was detected
+    window.addEventListener('DOMContentLoaded', () => {
+      if (document.body.classList.contains('lang-ko')) {
+        setLanguage('ko', true);
+      }
+    });
+
+    // 2. Reliable Clipboard Copy (Uses document.execCommand for iFrame compatibility)
+    function copyEmail() {
+      const email = "kibz.here@gmail.com";
+      const temp = document.createElement("textarea");
+      temp.value = email;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(temp);
+
+      const isKo = document.body.classList.contains('lang-ko');
+      showToast(isKo ? "이메일 복사 완료: kibz.here@gmail.com" : "Email copied: kibz.here@gmail.com");
+    }
+
+    // 3. Non-Blocking Toast Notification
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    // 4. Prevent right-click image saving
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+  </script>
+</body>
+</html>
