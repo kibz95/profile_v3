@@ -75,6 +75,25 @@
     .photo-card:hover img {
       transform: scale(1.03);
     }
+
+    /* Smooth Ken Burns Zoom-In & Zoom-Out for Key Achievements Slideshow */
+    @keyframes kenBurnsZoomIn {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.07); }
+    }
+    @keyframes kenBurnsZoomOut {
+      0% { transform: scale(1.07); }
+      100% { transform: scale(1.0); }
+    }
+    .achievement-slide {
+      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .achievement-slide.is-active img.zoom-in {
+      animation: kenBurnsZoomIn 5.2s ease-out forwards;
+    }
+    .achievement-slide.is-active img.zoom-out {
+      animation: kenBurnsZoomOut 5.2s ease-out forwards;
+    }
   </style>
   <script>
     // Graceful inline SVG data-URI fallback if any local .jpg file fails to load
@@ -122,47 +141,41 @@
 
   <!-- STICKY TOP NAVIGATION BAR -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-ink">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2.5 group">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
         <div class="w-9 h-9 rounded-lg bg-cobalt-700 border-2 border-ink shadow-hard-sm flex items-center justify-center text-white font-display font-extrabold text-base group-hover:bg-ink transition-colors">
           KK
         </div>
-        <div class="flex flex-col">
-          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight leading-none text-ink">
-            <span class="lang-en">KIBIN KIM</span>
-            <span class="lang-ko">김기빈 · KIBIN KIM</span>
-          </span>
-          <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 mt-0.5">
-            <span class="lang-en">Global Business Development & International Sales</span>
-            <span class="lang-ko">글로벌 사업개발 & 해외영업 전문가</span>
-          </span>
-        </div>
+        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight leading-none text-ink">
+          <span class="lang-en">KIBIN KIM Portfolio</span>
+          <span class="lang-ko">김기빈 Portfolio</span>
+        </span>
       </a>
 
-      <!-- Desktop Anchor Links -->
-      <nav class="hidden lg:flex items-center gap-6 text-xs xl:text-sm font-bold text-slate-700">
-        <a href="#achievements" class="hover:text-cobalt-700 transition-colors">
+      <!-- Desktop Anchor Links (Aligned cleanly on single horizontal baseline) -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs xl:text-sm font-bold text-slate-700 leading-none">
+        <a href="#achievements" class="hover:text-cobalt-700 transition-colors py-1">
           <span class="lang-en">01 Achievements</span><span class="lang-ko">01 핵심성과</span>
         </a>
-        <a href="#hyesung" class="hover:text-cobalt-700 transition-colors">
+        <a href="#hyesung" class="hover:text-cobalt-700 transition-colors py-1">
           <span class="lang-en">02 HYESUNG CNC</span><span class="lang-ko">02 혜성씨앤씨</span>
         </a>
-        <a href="#wata" class="hover:text-cobalt-700 transition-colors">
+        <a href="#wata" class="hover:text-cobalt-700 transition-colors py-1">
           <span class="lang-en">03 WATA AI</span><span class="lang-ko">03 와따에이아이</span>
         </a>
-        <a href="#interpreting" class="hover:text-cobalt-700 transition-colors">
+        <a href="#interpreting" class="hover:text-cobalt-700 transition-colors py-1">
           <span class="lang-en">04 B2B Interpreting</span><span class="lang-ko">04 B2B 통번역</span>
         </a>
-        <a href="#education" class="hover:text-cobalt-700 transition-colors">
+        <a href="#education" class="hover:text-cobalt-700 transition-colors py-1">
           <span class="lang-en">05 Credentials</span><span class="lang-ko">05 학력·역량</span>
         </a>
-        <a href="#private-life" class="text-warm-accent hover:text-warm-accentHover transition-colors">
+        <a href="#private-life" class="text-warm-accent hover:text-warm-accentHover transition-colors py-1">
           <span class="lang-en">06 Private Life</span><span class="lang-ko">06 일상·라이프</span>
         </a>
       </nav>
 
       <!-- Right Language Toggle & Direct Contact -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2.5 shrink-0">
         <div class="inline-flex items-center bg-slate-100 border-2 border-ink rounded-full p-0.5" role="group" aria-label="Language toggle">
           <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wide transition-all bg-ink text-white cursor-pointer">
             EN
@@ -190,15 +203,15 @@
     </div>
   </header>
 
-  <!-- HERO SECTION (BOLD CONTEMPORARY 6/6 SPLIT WITH LARGE PORTRAIT) -->
+  <!-- HERO SECTION (BOLD CONTEMPORARY 6/6 SPLIT WITH HIGHER TITLE & LARGE PORTRAIT) -->
   <section id="top" class="relative overflow-hidden border-b-2 border-ink bg-white">
     <div class="hidden lg:block absolute inset-y-0 right-0 w-[48%] bg-cobalt-700 bg-blue-grid border-l-2 border-ink pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-        <!-- Left Column (6 cols) -->
-        <div class="lg:col-span-6 lg:pr-4">
-          <div class="inline-flex items-center gap-2 bg-cobalt-50 border-2 border-ink rounded-full px-3.5 py-1.5 mb-5 shadow-hard-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Column (6 cols — Positioned higher above the fold) -->
+        <div class="lg:col-span-6 lg:pr-4 lg:pt-3">
+          <div class="inline-flex items-center gap-2 bg-cobalt-50 border-2 border-ink rounded-full px-3.5 py-1.5 mb-4 shadow-hard-sm">
             <span class="w-2 h-2 rounded-full bg-cobalt-700"></span>
             <span class="text-xs font-extrabold uppercase tracking-wider text-cobalt-800">
               <span class="lang-en">Bilingual Global Business Development & International Sales</span>
@@ -211,13 +224,13 @@
             <span class="lang-ko">김기빈 —<br /><span class="text-cobalt-700">글로벌 사업개발</span><br />& 해외영업 전문가</span>
           </h1>
 
-          <p class="mt-5 text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl font-medium">
+          <p class="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl font-medium">
             <span class="lang-en">Bilingual (EN/KR) Global Business Development & International Sales Specialist with native-level English fluency (TOEIC 980, TOEFL iBT 116). Proven track record converting 800+ global prospects into Fortune 500 and defense engagements, leading flagship international expo booths, and managing $1.5M+ North American export contracts with 100% on-time delivery.</span>
             <span class="lang-ko">원어민 수준의 비즈니스 영어 구사력(중국 국제학교 10년 수학, TOEIC 980, TOEFL iBT 116)과 데이터 분석 역량을 겸비한 글로벌 사업개발·해외영업 전문가입니다. 800+ 글로벌 리드 발굴 및 엔터프라이즈·VIP 영문 피칭, 4대 국제 전시회 부스 총괄, 그리고 단일 PO $1.5M+ 규모 북미향 수출 계약의 납기 준수율 100% 달성을 이끌었습니다.</span>
           </p>
 
           <!-- Key Stat Pills -->
-          <div class="mt-6 flex flex-wrap gap-2.5">
+          <div class="mt-5 flex flex-wrap gap-2.5">
             <span class="bg-cobalt-700 text-white font-mono font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border-2 border-ink shadow-hard-sm">
               <span class="lang-en">800+ Global B2B Leads</span>
               <span class="lang-ko">800+ 글로벌 B2B 리드 발굴</span>
@@ -236,7 +249,7 @@
           </div>
 
           <!-- Direct Contact Bar -->
-          <div class="mt-7 pt-5 border-t border-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-slate-600">
+          <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-slate-600">
             <span>📍 <span class="lang-en">Eunpyeong-gu, Seoul</span><span class="lang-ko">서울시 은평구</span></span>
             <a href="tel:+821033511995" class="hover:text-cobalt-700 transition-colors">📞 +82 010-3351-1995</a>
             <button onclick="copyEmail()" class="hover:text-cobalt-700 transition-colors cursor-pointer underline decoration-slate-300 underline-offset-4">✉️ kibz.here@gmail.com</button>
@@ -244,7 +257,7 @@
           </div>
         </div>
 
-        <!-- Right Column (6 cols): Much Larger Portrait Card -->
+        <!-- Right Column (6 cols): Large Portrait Card -->
         <div class="lg:col-span-6">
           <div class="w-full max-w-[560px] mx-auto lg:ml-auto bg-cobalt-700 lg:bg-white rounded-3xl border-2 border-ink p-4 sm:p-5 shadow-hard">
             <div class="photo-card relative rounded-2xl overflow-hidden border-2 border-ink bg-slate-100 min-h-[540px] sm:min-h-[620px] lg:min-h-[680px] w-full flex flex-col justify-between">
@@ -265,27 +278,15 @@
               <div class="relative z-10 p-5 sm:p-6 bg-gradient-to-t from-ink/95 via-ink/70 to-transparent text-white">
                 <p class="text-[11px] font-mono uppercase tracking-widest text-cobalt-200">
                   <span class="lang-en">GLOBAL BUSINESS DEVELOPMENT & INTERNATIONAL SALES</span>
-                  <span class="lang-ko">글로벌 사업개발 & 해외영업 전문가</span>
-                </p>
-                <p class="font-display font-bold text-lg sm:text-xl mt-0.5">
-                  <span class="lang-en">Kibin Kim (김기빈)</span>
-                  <span class="lang-ko">김기빈 (Kibin Kim)</span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 01 / KEY ACHIEVEMENTS (ENLARGED AUTO-ADVANCING CAROUSEL WITH LEFT/RIGHT ARROWS) -->
+  <!-- 01 / KEY ACHIEVEMENTS (ENLARGED SMOOTH CROSSFADE + KEN BURNS ZOOM CAROUSEL) -->
   <section id="achievements" class="py-16 sm:py-24 bg-slate-50 border-b-2 border-ink">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="font-mono font-bold text-xs uppercase tracking-widest text-cobalt-700">01 /</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-ink uppercase">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div class="flex items-center gap-3.5">
+          <div class="w-9 h-9 rounded-lg bg-cobalt-700 border-2 border-ink shadow-hard-sm flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0">
+            01
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-ink uppercase leading-none">
             <span class="lang-en">KEY ACHIEVEMENTS</span>
             <span class="lang-ko">핵심 성과 (KEY ACHIEVEMENTS)</span>
           </h2>
@@ -303,20 +304,14 @@
 
       <!-- Enlarged Showcase Carousel Container -->
       <div id="achievement-carousel" class="relative bg-ink border-2 border-ink rounded-3xl overflow-hidden shadow-hard group">
-        <!-- Main Widescreen Image Viewport -->
+        <!-- Main Widescreen Image Viewport (Layered Crossfade + Zoom Slides) -->
         <div class="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-ink">
-          <img
-            id="achievement-img"
-            src="modal3_2.jpg"
-            alt="WATA AI — CES 2026 Korea Pavilion Technical Sales Presentation"
-            onerror="handleImgFallback(this, 'Key Achievement', 'cool')"
-            class="w-full h-full object-cover transition-opacity duration-500"
-          />
+          <div id="achievement-slides-track" class="absolute inset-0"></div>
 
           <!-- Top-Left Badge -->
           <div class="absolute top-4 left-4 sm:top-6 sm:left-6 z-20">
-            <span id="achievement-badge" class="inline-block bg-cobalt-700 text-white border-2 border-ink rounded-full px-4 py-1.5 font-mono text-xs font-extrabold uppercase tracking-wider shadow-hard-sm">
-              CES 2026 · GLOBAL STAGE
+            <span id="achievement-badge" class="inline-block bg-cobalt-700 text-white border-2 border-ink rounded-full px-4 py-1.5 font-mono text-xs font-extrabold uppercase tracking-wider shadow-hard-sm transition-all duration-300">
+              CES 2026 · KOREA PAVILION
             </span>
           </div>
 
@@ -345,7 +340,7 @@
           </button>
 
           <!-- Bottom Caption Overlay -->
-          <div class="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-10 bg-gradient-to-t from-ink via-ink/85 to-transparent text-white z-10">
+          <div id="achievement-caption-box" class="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-10 bg-gradient-to-t from-ink via-ink/85 to-transparent text-white z-10 transition-opacity duration-500">
             <h3 id="achievement-title" class="font-display font-extrabold text-xl sm:text-3xl lg:text-4xl tracking-tight leading-snug max-w-4xl">
               WATA AI — CES 2026 Korea Pavilion Technical Sales Presentation
             </h3>
@@ -371,7 +366,7 @@
     </div>
   </section>
 
-  <!-- 02 / HYESUNG CNC — STICKY-SPLIT CHAPTER (3 DATA DASHBOARD IMAGES) -->
+  <!-- 02 / HYESUNG CNC — STICKY-SPLIT CHAPTER (2 DATA DASHBOARD IMAGES) -->
   <section id="hyesung" class="py-16 sm:py-24 bg-white border-b-2 border-ink">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -379,12 +374,22 @@
         <!-- Left Sticky Column (5 cols) -->
         <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
           <div>
-            <span class="font-mono font-bold text-xs uppercase tracking-widest text-cobalt-700">02 /</span>
-            <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-ink mt-1">
-              <span class="lang-en">HYESUNG CNC</span>
-              <span class="lang-ko">㈜혜성씨앤씨 (HYESUNG CNC)</span>
-            </h2>
-            <p class="font-display font-bold text-sm sm:text-base text-cobalt-700 mt-1">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-cobalt-700 border-2 border-ink shadow-hard-sm flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0">
+                02
+              </div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-ink leading-none flex flex-wrap items-baseline gap-2">
+                <span>
+                  <span class="lang-en">HYESUNG CNC</span>
+                  <span class="lang-ko">㈜혜성씨앤씨</span>
+                </span>
+                <span class="italic font-sans font-semibold text-sm sm:text-base text-slate-500">
+                  <span class="lang-en">(Contract)</span>
+                  <span class="lang-ko">(계약직)</span>
+                </span>
+              </h2>
+            </div>
+            <p class="font-display font-bold text-sm sm:text-base text-cobalt-700 mt-3">
               <span class="lang-en">Export Logistics & International Operations Specialist</span>
               <span class="lang-ko">마케팅부 해외영업·수출물류 관리 (대리)</span>
             </p>
@@ -419,10 +424,10 @@
                 </span>
               </div>
               <div class="pt-3 border-t border-slate-200">
-                <span class="font-mono font-extrabold text-base sm:text-lg text-ink block leading-tight mt-1">Swire & Hapag</span>
+                <span class="font-mono font-extrabold text-xl sm:text-2xl text-cobalt-700 block">-8 Days</span>
                 <span class="text-xs font-bold text-slate-600">
-                  <span class="lang-en">Carrier Re-bookings</span>
-                  <span class="lang-ko">대체 프리미엄 선사 확보</span>
+                  <span class="lang-en">Lead-Time Cut ($0 D&D)</span>
+                  <span class="lang-ko">선적 지연 단축 (체선료 0원)</span>
                 </span>
               </div>
             </div>
@@ -457,34 +462,20 @@
           </ul>
         </div>
 
-        <!-- Right Scrolling Column (7 cols): 3 Data Dashboard Visuals (hyesung_1.jpg ~ hyesung_3.jpg) -->
+        <!-- Right Scrolling Column (7 cols): 2 Data Dashboard Visuals (hyesung_1.jpg & hyesung_3.jpg) -->
         <div class="lg:col-span-7 space-y-6">
           <div class="flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
-            <span><span class="lang-en">EXPORT & BI DATA DASHBOARDS (3 ARTIFACTS)</span><span class="lang-ko">수출 운영 및 BI 데이터 대시보드 (3개 핵심 화면)</span></span>
+            <span><span class="lang-en">EXPORT & BI DATA DASHBOARDS (2 ARTIFACTS)</span><span class="lang-ko">수출 운영 및 BI 데이터 대시보드 (2개 핵심 화면)</span></span>
             <span>HYESUNG CNC</span>
           </div>
 
-          <!-- Dashboard 1 -->
+          <!-- Dashboard 1 (Labeled DASHBOARD 01 using hyesung_1.jpg and former Dashboard 2 text) -->
           <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
             <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
-              <img src="hyesung_1.jpg" alt="North American Export Pipeline & Milestone Dashboard" loading="lazy" onerror="handleImgFallback(this, 'Dashboard 01 — North American Export Pipeline', 'cool')" class="w-full h-full object-cover" />
+              <img src="hyesung_1.jpg" alt="Ocean Freight Rate & Export Revenue Analytics" loading="lazy" onerror="handleImgFallback(this, 'Dashboard 01 — Ocean Freight & Revenue Analytics', 'cool')" class="w-full h-full object-cover" />
             </div>
             <figcaption class="p-4">
-              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">DASHBOARD 01 · END-TO-END PIPELINE</span>
-              <p class="font-display font-bold text-sm text-ink mt-0.5">
-                <span class="lang-en">North American Export Pipeline & Milestone Tracker (Factory Dispatch → ETD/ETA → Payment)</span>
-                <span class="lang-ko">북미 수출 파이프라인 및 마일스톤 통합 대시보드 (생산 출하 → 선적 ETD/ETA → 대금 정산)</span>
-              </p>
-            </figcaption>
-          </figure>
-
-          <!-- Dashboard 2 -->
-          <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
-            <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
-              <img src="hyesung_2.jpg" alt="Ocean Freight Rate & Export Revenue Analytics" loading="lazy" onerror="handleImgFallback(this, 'Dashboard 02 — Ocean Freight & Revenue Analytics', 'cool')" class="w-full h-full object-cover" />
-            </div>
-            <figcaption class="p-4">
-              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">DASHBOARD 02 · FREIGHT & REVENUE</span>
+              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">DASHBOARD 01 · FREIGHT & REVENUE</span>
               <p class="font-display font-bold text-sm text-ink mt-0.5">
                 <span class="lang-en">Ocean Freight Rate Comparison & Export Revenue Visualization</span>
                 <span class="lang-ko">해상 운임(OFC) 추이 비교 및 수출 매출 데이터 시각화 대시보드</span>
@@ -492,7 +483,7 @@
             </figcaption>
           </figure>
 
-          <!-- Dashboard 3 -->
+          <!-- Dashboard 3 (Labeled DASHBOARD 03 using hyesung_3.jpg) -->
           <figure class="photo-card bg-slate-50 border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
             <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
               <img src="hyesung_3.jpg" alt="Shipment Cut-Off & 100% OTD Compliance Monitor" loading="lazy" onerror="handleImgFallback(this, 'Dashboard 03 — Cut-Off & 100% OTD Monitor', 'cool')" class="w-full h-full object-cover" />
@@ -511,7 +502,7 @@
     </div>
   </section>
 
-  <!-- 03 / WATA AI — STICKY-SPLIT CHAPTER (ENLARGED FULL-WIDTH VISUAL CARDS) -->
+  <!-- 03 / WATA AI — STICKY-SPLIT CHAPTER (9 ENLARGED FULL-WIDTH VISUAL CARDS IN EXACT ORDER) -->
   <section id="wata" class="py-16 sm:py-24 bg-slate-50 border-b-2 border-ink">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -519,12 +510,16 @@
         <!-- Left Sticky Column (5 cols) -->
         <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
           <div>
-            <span class="font-mono font-bold text-xs uppercase tracking-widest text-cobalt-700">03 /</span>
-            <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-ink mt-1">
-              <span class="lang-en">WATA AI</span>
-              <span class="lang-ko">㈜와따에이아이 (WATA AI)</span>
-            </h2>
-            <p class="font-display font-bold text-sm sm:text-base text-cobalt-700 mt-1">
+            <div class="flex items-center gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-cobalt-700 border-2 border-ink shadow-hard-sm flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0">
+                03
+              </div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-ink leading-none">
+                <span class="lang-en">WATA AI</span>
+                <span class="lang-ko">㈜와따에이아이 (WATA AI)</span>
+              </h2>
+            </div>
+            <p class="font-display font-bold text-sm sm:text-base text-cobalt-700 mt-3">
               <span class="lang-en">Global Business Development & International Sales Manager</span>
               <span class="lang-ko">사업전략부 해외영업 · 글로벌 비즈니스 매니저 (주임)</span>
             </p>
@@ -599,121 +594,135 @@
           </ul>
         </div>
 
-        <!-- Right Scrolling Column (7 cols): Large Stacked 16:9 Visual Cards -->
+        <!-- Right Scrolling Column (7 cols): 9 Large Stacked 16:9 Visual Cards in Exact Order -->
         <div class="lg:col-span-7 space-y-6">
           <div class="flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
-            <span><span class="lang-en">FIELD EXECUTION, DATA DASHBOARDS & POC LOGS (8 LARGE VISUALS)</span><span class="lang-ko">글로벌 현장, 데이터 대시보드 및 PoC 실증 레코드 (8개 대형 화면)</span></span>
+            <span><span class="lang-en">TECHNICAL SALES, GLOBAL EXPOS & ON-SITE POC LOGS (9 VISUALS)</span><span class="lang-ko">글로벌 기술영업, 국제 전시회 및 현장 PoC 레코드 (9개 대형 화면)</span></span>
             <span>WATA AI</span>
           </div>
 
-          <!-- Large Visual 1: modal2_2.jpg (WATA AI Data Dashboard) -->
+          <!-- 1. watta_1.jpg -->
           <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
             <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
-              <img src="modal2_2.jpg" alt="WATA AI Data Dashboard" loading="lazy" onerror="handleImgFallback(this, 'WATA AI Data Dashboard', 'cool')" class="w-full h-full object-cover" />
+              <img src="watta_1.jpg" alt="Technical Sales Presentation at Camp Humphreys, Pyeongtaek, South Korea" loading="lazy" onerror="handleImgFallback(this, 'Camp Humphreys Technical Sales Presentation', 'cool')" class="w-full h-full object-cover" />
             </div>
             <figcaption class="p-4">
-              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">DATA ANALYTICS & ROI</span>
+              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">01 · U.S. FORCES KOREA VIP BRIEFING</span>
               <p class="font-display font-bold text-sm sm:text-base text-ink mt-0.5">
-                <span class="lang-en">WATA AI Data Dashboard — Operational Workflow & PoC ROI Analysis</span>
-                <span class="lang-ko">와따에이아이 데이터 대시보드 — 현장 작업 동선 및 PoC 실증 ROI 분석</span>
+                <span class="lang-en">Technical Sales Presentation at Camp Humphreys, Pyeongtaek, South Korea</span>
+                <span class="lang-ko">캠프 험프리스 주한미군 VIP 영문 기술 세일즈 발표 (평택)</span>
               </p>
             </figcaption>
           </figure>
 
-          <!-- Large Visual 2: modal2_3.jpg (On-Site Data Collection) -->
+          <!-- 2. watta_2.jpg -->
           <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
             <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
-              <img src="modal2_3.jpg" alt="WATA AI On-Site Data Collection" loading="lazy" onerror="handleImgFallback(this, 'WATA AI On-Site Data Collection', 'cool')" class="w-full h-full object-cover" />
+              <img src="watta_2.jpg" alt="Technical Sales Presentation at CES 2026 - Korea Pavilion, Las Vegas, USA" loading="lazy" onerror="handleImgFallback(this, 'CES 2026 Korea Pavilion Presentation', 'cool')" class="w-full h-full object-cover" />
             </div>
             <figcaption class="p-4">
-              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">FIELD DATA ENGINEERING</span>
+              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">02 · CES 2026 GLOBAL STAGE</span>
               <p class="font-display font-bold text-sm sm:text-base text-ink mt-0.5">
-                <span class="lang-en">WATA AI On-Site Data Collection — Enterprise Warehouse Baseline Measurement</span>
-                <span class="lang-ko">와따에이아이 현장 데이터 수집 — 엔터프라이즈 물류센터 기준 데이터 계측</span>
+                <span class="lang-en">Technical Sales Presentation at CES 2026 - Korea Pavilion, Las Vegas, USA</span>
+                <span class="lang-ko">CES 2026 한국관 공식 무대 영문 기술 세일즈 발표 (미국 라스베이거스)</span>
               </p>
             </figcaption>
           </figure>
 
-          <!-- Large Visual 3: watta_1.jpg -->
+          <!-- 3. modal1_3.jpg -->
           <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
             <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
-              <img src="watta_1.jpg" alt="WATA AI Global Exhibition & Enterprise Consultation 1" loading="lazy" onerror="handleImgFallback(this, 'WATA AI Field Record 01', 'cool')" class="w-full h-full object-cover" />
+              <img src="modal1_3.jpg" alt="Booth Sales and Business Development at CES 2026 - Las Vegas, USA" loading="lazy" onerror="handleImgFallback(this, 'CES 2026 Booth Sales & BD', 'cool')" class="w-full h-full object-cover" />
             </div>
             <figcaption class="p-4">
-              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">FIELD LOG 01 · GLOBAL OUTBOUND</span>
+              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">03 · NORTH AMERICA EXPO</span>
               <p class="font-display font-bold text-sm sm:text-base text-ink mt-0.5">
-                <span class="lang-en">Global Tech Exhibition Booth Operations & Enterprise Buyer Discovery</span>
-                <span class="lang-ko">글로벌 테크 전시회 부스 총괄 운영 및 엔터프라이즈 바이어 상담</span>
+                <span class="lang-en">Booth Sales and Business Development at CES 2026 - Las Vegas, USA</span>
+                <span class="lang-ko">CES 2026 부스 세일즈 및 글로벌 사업개발 (미국 라스베이거스)</span>
               </p>
             </figcaption>
           </figure>
 
-          <!-- Large Visual 4: watta_2.jpg -->
+          <!-- 4. watta_4.jpg -->
           <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
             <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
-              <img src="watta_2.jpg" alt="WATA AI Global Exhibition & Enterprise Consultation 2" loading="lazy" onerror="handleImgFallback(this, 'WATA AI Field Record 02', 'cool')" class="w-full h-full object-cover" />
+              <img src="watta_4.jpg" alt="Booth Sales and Business Development at MWC 2025 - Barcelona, Spain" loading="lazy" onerror="handleImgFallback(this, 'MWC 2025 Barcelona Booth Sales & BD', 'cool')" class="w-full h-full object-cover" />
             </div>
             <figcaption class="p-4">
-              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">FIELD LOG 02 · SOLUTION DEMO</span>
+              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">04 · EUROPE EXPO</span>
               <p class="font-display font-bold text-sm sm:text-base text-ink mt-0.5">
-                <span class="lang-en">Live 3D LiDAR & AI Vision Solution Demonstration for Overseas Partners</span>
-                <span class="lang-ko">해외 파트너사 대상 3D LiDAR · AI 비전 솔루션 라이브 데모</span>
+                <span class="lang-en">Booth Sales and Business Development at MWC 2025 - Barcelona, Spain</span>
+                <span class="lang-ko">MWC 2025 부스 세일즈 및 유럽 사업개발 (스페인 바르셀로나)</span>
               </p>
             </figcaption>
           </figure>
 
-          <!-- Large Visual 5: watta_3.jpg -->
+          <!-- 5. watta_5.jpg -->
           <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
             <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
-              <img src="watta_3.jpg" alt="WATA AI Field Record 3" loading="lazy" onerror="handleImgFallback(this, 'WATA AI Field Record 03', 'cool')" class="w-full h-full object-cover" />
+              <img src="watta_5.jpg" alt="Booth Sales and Business Development at GITEX 2025 - Dubai, UAE" loading="lazy" onerror="handleImgFallback(this, 'GITEX 2025 Dubai Booth Sales & BD', 'cool')" class="w-full h-full object-cover" />
             </div>
             <figcaption class="p-4">
-              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">FIELD LOG 03 · VIP PITCHING</span>
+              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">05 · MIDDLE EAST EXPO</span>
               <p class="font-display font-bold text-sm sm:text-base text-ink mt-0.5">
-                <span class="lang-en">Technical Value Proposition & Security Architecture Briefing</span>
-                <span class="lang-ko">엔터프라이즈 및 공공·국방 고객사 대상 기술 가치 제안 브리핑</span>
+                <span class="lang-en">Booth Sales and Business Development at GITEX 2025 - Dubai, UAE</span>
+                <span class="lang-ko">GITEX 2025 부스 세일즈 및 중동 사업개발 (UAE 두바이)</span>
               </p>
             </figcaption>
           </figure>
 
-          <!-- Large Visual 6: watta_4.jpg -->
+          <!-- 6. watta_3.jpg -->
           <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
             <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
-              <img src="watta_4.jpg" alt="WATA AI Field Record 4" loading="lazy" onerror="handleImgFallback(this, 'WATA AI Field Record 04', 'cool')" class="w-full h-full object-cover" />
+              <img src="watta_3.jpg" alt="Booth Sales and Business Development at ATxSG 2025 - Singapore" loading="lazy" onerror="handleImgFallback(this, 'ATxSG 2025 Singapore Booth Sales & BD', 'cool')" class="w-full h-full object-cover" />
             </div>
             <figcaption class="p-4">
-              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">FIELD LOG 04 · POC VALIDATION</span>
+              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">06 · APAC EXPO</span>
               <p class="font-display font-bold text-sm sm:text-base text-ink mt-0.5">
-                <span class="lang-en">On-Site Logistics Warehouse PoC Validation (+27% Speed, 0% Error)</span>
-                <span class="lang-ko">대기업 물류센터 현장 PoC 검증 (작업 속도 27% 향상 · 오류율 0%)</span>
+                <span class="lang-en">Booth Sales and Business Development at ATxSG 2025 - Singapore</span>
+                <span class="lang-ko">ATxSG 2025 부스 세일즈 및 APAC 사업개발 (싱가포르)</span>
               </p>
             </figcaption>
           </figure>
 
-          <!-- Large Visual 7: watta_5.jpg -->
+          <!-- 7. modal2_1.jpg -->
           <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
             <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
-              <img src="watta_5.jpg" alt="WATA AI Field Record 5" loading="lazy" onerror="handleImgFallback(this, 'WATA AI Field Record 05', 'cool')" class="w-full h-full object-cover" />
+              <img src="modal2_1.jpg" alt="On-site PoC Digital Twin Testing" loading="lazy" onerror="handleImgFallback(this, 'On-site PoC Digital Twin Testing', 'cool')" class="w-full h-full object-cover" />
             </div>
             <figcaption class="p-4">
-              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">FIELD LOG 05 · INTERNATIONAL SUMMIT</span>
+              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">07 · FIELD POC VALIDATION</span>
               <p class="font-display font-bold text-sm sm:text-base text-ink mt-0.5">
-                <span class="lang-en">Global Accelerator & Cross-Border Partnership Execution</span>
-                <span class="lang-ko">해외 액셀러레이팅 및 글로벌 파트너십 파이프라인 구축 현장</span>
+                <span class="lang-en">On-site PoC Digital Twin Testing</span>
+                <span class="lang-ko">현장 PoC 디지털 트윈 테스트 검증</span>
               </p>
             </figcaption>
           </figure>
 
-          <!-- Large Visual 8: watta_6.jpg -->
+          <!-- 8. modal2_3.jpg -->
           <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
             <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
-              <img src="watta_6.jpg" alt="WATA AI Field Record 6" loading="lazy" onerror="handleImgFallback(this, 'WATA AI Field Record 06', 'cool')" class="w-full h-full object-cover" />
+              <img src="modal2_3.jpg" alt="On-site PoC Inventory Data Collection" loading="lazy" onerror="handleImgFallback(this, 'On-site PoC Inventory Data Collection', 'cool')" class="w-full h-full object-cover" />
             </div>
             <figcaption class="p-4">
-              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">FIELD LOG 06 · R&D & BD ALIGNMENT</span>
+              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">08 · FIELD DATA ENGINEERING</span>
               <p class="font-display font-bold text-sm sm:text-base text-ink mt-0.5">
-                <span class="lang-en">Cross-Functional Engineering & Enterprise SLA Proposal Scoping</span>
-                <span class="lang-ko">R&D 개발팀 협업 기반 맞춤형 영문 RFP 및 SLA 제안서 설계</span>
+                <span class="lang-en">On-site PoC Inventory Data Collection</span>
+                <span class="lang-ko">현장 PoC 물류 재고 데이터 수집</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- 9. modal2_2.jpg -->
+          <figure class="photo-card bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-hard-sm">
+            <div class="aspect-video overflow-hidden bg-ink border-b-2 border-ink">
+              <img src="modal2_2.jpg" alt="On-site PoC Logistics Data Dashboard" loading="lazy" onerror="handleImgFallback(this, 'On-site PoC Logistics Data Dashboard', 'cool')" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="p-4">
+              <span class="font-mono text-[11px] font-bold text-cobalt-700 uppercase">09 · DATA ANALYTICS & ROI</span>
+              <p class="font-display font-bold text-sm sm:text-base text-ink mt-0.5">
+                <span class="lang-en">On-site PoC Logistics Data Dashboard</span>
+                <span class="lang-ko">현장 PoC 물류 데이터 대시보드</span>
               </p>
             </figcaption>
           </figure>
@@ -731,12 +740,16 @@
         <!-- Left Sticky Column (5 cols) -->
         <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
           <div>
-            <span class="font-mono font-bold text-xs uppercase tracking-widest text-cobalt-700">04 /</span>
-            <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-ink mt-1">
-              <span class="lang-en">Global B2B Partnering & Technical Interpreting</span>
-              <span class="lang-ko">글로벌 B2B 파트너링 & 테크니컬 통번역</span>
-            </h2>
-            <p class="font-display font-bold text-sm sm:text-base text-cobalt-700 mt-1">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-cobalt-700 border-2 border-ink shadow-hard-sm flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0 mt-0.5">
+                04
+              </div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-ink leading-tight">
+                <span class="lang-en">Global B2B Partnering & Technical Interpreting</span>
+                <span class="lang-ko">글로벌 B2B 파트너링 & 테크니컬 통번역</span>
+              </h2>
+            </div>
+            <p class="font-display font-bold text-sm sm:text-base text-cobalt-700 mt-3">
               <span class="lang-en">Freelance B2B Commercial Interpreter & Protocol Specialist</span>
               <span class="lang-ko">국제 박람회 B2B 비즈니스 통역 · 외교 의전 · 기술 번역</span>
             </p>
@@ -891,9 +904,11 @@
   <!-- 05 / EDUCATION, CERTIFICATIONS & TECHNICAL STACK (ZERO IMAGE PLACEHOLDERS) -->
   <section id="education" class="py-16 sm:py-24 bg-slate-50 border-b-2 border-ink">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-10">
-        <span class="font-mono font-bold text-xs uppercase tracking-widest text-cobalt-700">05 /</span>
-        <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-ink mt-1">
+      <div class="mb-10 flex items-center gap-3.5">
+        <div class="w-9 h-9 rounded-lg bg-cobalt-700 border-2 border-ink shadow-hard-sm flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0">
+          05
+        </div>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-ink leading-none">
           <span class="lang-en">Education, Certifications & Technical Stack</span>
           <span class="lang-ko">학력, 공인 자격 및 핵심 기술 스택</span>
         </h2>
@@ -1058,11 +1073,16 @@
 
         <!-- Left Sticky Column (5 cols) -->
         <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-          <div class="inline-flex items-center gap-2 bg-warm-soft border-2 border-warm-ink rounded-full px-3.5 py-1.5 shadow-hard-warm-sm">
-            <span class="w-2 h-2 rounded-full bg-warm-accent animate-pulse"></span>
-            <span class="text-xs font-mono font-extrabold uppercase tracking-wider text-warm-accent">
-              06 / PRIVATE MODE · BEYOND THE DESK
-            </span>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-warm-accent border-2 border-warm-ink shadow-hard-warm-sm flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0">
+              06
+            </div>
+            <div class="inline-flex items-center gap-2 bg-warm-soft border-2 border-warm-ink rounded-full px-3.5 py-1.5 shadow-hard-warm-sm">
+              <span class="w-2 h-2 rounded-full bg-warm-accent animate-pulse"></span>
+              <span class="text-xs font-mono font-extrabold uppercase tracking-wider text-warm-accent">
+                PRIVATE MODE · BEYOND THE DESK
+              </span>
+            </div>
           </div>
 
           <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight text-warm-ink">
@@ -1278,28 +1298,60 @@
 
     let currentAchievementIndex = 0;
     let achievementTimer = null;
+    let slidesInitialized = false;
+
+    function initAchievementSlides() {
+      const trackEl = document.getElementById('achievement-slides-track');
+      if (!trackEl || slidesInitialized) return;
+      const isKo = document.body.classList.contains('lang-ko');
+
+      trackEl.innerHTML = achievementsData.map((item, idx) => {
+        const zoomClass = idx % 2 === 0 ? 'zoom-in' : 'zoom-out';
+        return `
+          <div class="achievement-slide absolute inset-0 ${idx === 0 ? 'opacity-100 z-10 is-active' : 'opacity-0 z-0 pointer-events-none'}" data-slide-idx="${idx}">
+            <img
+              src="${item.src}"
+              alt="${isKo ? item.titleKo : item.titleEn}"
+              onerror="handleImgFallback(this, 'Key Achievement 0${idx + 1}', 'cool')"
+              class="w-full h-full object-cover ${zoomClass}"
+            />
+          </div>
+        `;
+      }).join('');
+      slidesInitialized = true;
+    }
 
     function renderAchievement(index) {
+      initAchievementSlides();
       const total = achievementsData.length;
       currentAchievementIndex = (index + total) % total;
       const item = achievementsData[currentAchievementIndex];
       const isKo = document.body.classList.contains('lang-ko');
 
-      const imgEl = document.getElementById('achievement-img');
+      const slideEls = document.querySelectorAll('#achievement-slides-track .achievement-slide');
+      slideEls.forEach((slideEl, idx) => {
+        const img = slideEl.querySelector('img');
+        if (idx === currentAchievementIndex) {
+          slideEl.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+          slideEl.classList.add('opacity-100', 'z-10', 'is-active');
+          if (img) {
+            img.alt = isKo ? item.titleKo : item.titleEn;
+            // Restart smooth zoom animation cleanly on slide activation
+            img.style.animation = 'none';
+            void img.offsetWidth;
+            img.style.animation = '';
+          }
+        } else {
+          slideEl.classList.remove('opacity-100', 'z-10', 'is-active');
+          slideEl.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+        }
+      });
+
       const badgeEl = document.getElementById('achievement-badge');
       const titleEl = document.getElementById('achievement-title');
       const descEl = document.getElementById('achievement-desc');
       const counterEl = document.getElementById('achievement-counter');
       const dotsEl = document.getElementById('achievement-dots');
-
-      if (imgEl) {
-        imgEl.style.opacity = '0.35';
-        setTimeout(() => {
-          imgEl.src = item.src;
-          imgEl.alt = isKo ? item.titleKo : item.titleEn;
-          imgEl.style.opacity = '1';
-        }, 120);
-      }
 
       if (badgeEl) badgeEl.textContent = isKo ? item.badgeKo : item.badgeEn;
       if (titleEl) titleEl.textContent = isKo ? item.titleKo : item.titleEn;
